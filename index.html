@@ -107,6 +107,19 @@ pre.code{margin:0;background:var(--ink);color:#F5F5F5;padding:16px;overflow-x:au
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+.week.locked{position:relative;cursor:pointer}
+.week.locked:hover{background:var(--paper)}
+.week.locked img,.week.locked .num,.week.locked h3{filter:grayscale(1);opacity:.5}
+.week.locked::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/44px no-repeat}
+.lock-dlg{position:fixed;inset:0;z-index:40;background:rgba(17,17,17,.5);display:grid;place-items:center;padding:20px}
+.lock-dlg[hidden]{display:none}
+.lock-box{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:26px;max-width:440px;width:100%;display:grid;gap:14px}
+.lock-box h2{margin:0;font-size:22px}
+.lock-box p{margin:0}
+.lock-form{display:grid;gap:8px}
+.lock-form label{font-weight:700}
+.lock-form input{font:inherit;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;text-transform:uppercase}
+#lockMsg{min-height:1.4em;color:#C0392B;font-weight:700}
 </style>
 </head>
 <body>
@@ -119,6 +132,20 @@ pre.code{margin:0;background:var(--ink);color:#F5F5F5;padding:16px;overflow-x:au
   </button>
 </header>
 
+<div id="lockDlg" class="lock-dlg" hidden>
+  <div class="lock-box" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <h2 id="lockTitle">Уроки 6–30 закриті</h2>
+    <p>Щоб відкрити решту курсу, придбайте повний доступ на Всеосвіті. Після покупки ви отримаєте код.</p>
+    <a class="btn btn-main" href="https://vseosvita.ua/user/id2306166" target="_blank" rel="noopener">Придбати повний доступ</a>
+    <form id="lockForm" class="lock-form">
+      <label for="lockCode">Маю код доступу</label>
+      <input id="lockCode" autocomplete="off" spellcheck="false">
+      <button class="btn" type="submit">Відкрити</button>
+    </form>
+    <p id="lockMsg" role="status"></p>
+    <button class="btn" id="lockClose" type="button">Закрити</button>
+  </div>
+</div>
 <aside id="panel" class="panel" aria-labelledby="panelTitle" hidden>
   <div class="panel-head">
     <h2 id="panelTitle">Про курс</h2>
@@ -184,27 +211,36 @@ const MODULES = [
   { title: "Модуль 5 · Покращення: стрибки й інтерфейс", from: 19, to: 24 },
   { title: "Модуль 6 · Фінальний проєкт", from: 25, to: 30 }
 ];
+const TOTAL_LESSONS = Math.max(...MODULES.map(m => m.to));
+// Посилання на продаж повного доступу (тимчасово — акаунт Всеосвіти)
+const BUY_URL = "https://vseosvita.ua/user/id2306166";
 
+/*LESSONS:OPEN*/
 const LESSONS = [
   {
-    n: 1, title: "Знайомство з Roblox Studio",
-    goal: "Зорієнтуватися в інтерфейсі та запустити першу гру з власною платформою.",
-    sees: "Персонаж стоїть на платформі, яку ти створив, і ходить по ній після натискання Play.",
-    steps: [
+    "n": 1,
+    "title": "Знайомство з Roblox Studio",
+    "goal": "Зорієнтуватися в інтерфейсі та запустити першу гру з власною платформою.",
+    "sees": "Персонаж стоїть на платформі, яку ти створив, і ходить по ній після натискання Play.",
+    "steps": [
       "Створи новий проєкт із шаблоном Baseplate.",
       "Знайди вікна Explorer (список об'єктів) і Properties (властивості). Якщо їх немає, відкрий їх у вкладці View.",
       "Вкладка Model → Part: додай блок. У Properties зміни Size і Color.",
       "Натисни Play і пройдися персонажем по платформі.",
       "Натисни Stop, щоб повернутися до редагування."
     ],
-    game: { title: "Мапа-тур", text: "Сховай 3 кольорові блоки на полі. Однокласник має знайти їх, пройшовши по платформах." },
-    check: "Після Play персонаж стоїть на твоїй платформі й не провалюється крізь неї."
+    "game": {
+      "title": "Мапа-тур",
+      "text": "Сховай 3 кольорові блоки на полі. Однокласник має знайти їх, пройшовши по платформах."
+    },
+    "check": "Після Play персонаж стоїть на твоїй платформі й не провалюється крізь неї."
   },
   {
-    n: 2, title: "Будуємо світ",
-    goal: "Складати об'єкти з деталей і керувати властивостями Anchored, Material і Size.",
-    sees: "Доріжка з платформ на різній висоті, яка не падає під час Play.",
-    steps: [
+    "n": 2,
+    "title": "Будуємо світ",
+    "goal": "Складати об'єкти з деталей і керувати властивостями Anchored, Material і Size.",
+    "sees": "Доріжка з платформ на різній висоті, яка не падає під час Play.",
+    "steps": [
       "Вибери 3–4 деталі (Ctrl + клік) і згрупуй їх комбінацією Ctrl + G, щоб отримати Model.",
       "Для кожної деталі в Properties увімкни Anchored, щоб вона не падала.",
       "Для однієї деталі зміни Material на Neon.",
@@ -213,757 +249,96 @@ const LESSONS = [
       "У ServerScriptService створи Script (+ → Script) і встав код нижче.",
       "Відкрий Output (View → Output), натисни Play і прочитай два повідомлення."
     ],
-    code: {
-      where: "ServerScriptService → Script",
-      text: `print("Привіт, світе!")
-print("Я створив свою першу гру")`
+    "code": {
+      "where": "ServerScriptService → Script",
+      "text": "print(\"Привіт, світе!\")\nprint(\"Я створив свою першу гру\")"
     },
-    explain: "print — команда, яка виводить текст у вікно Output. Текст у лапках називається рядком. Скрипт типу Script виконується на сервері.",
-    game: { title: "Obby-доріжка", text: "Зроби 5 платформ, кожна вища за попередню. Пройти доріжку без падіння — перший рівень гри." },
-    check: "Усі платформи мають Anchored, після Play жодна не падає, а у Output з'явилися два повідомлення."
+    "explain": "print — команда, яка виводить текст у вікно Output. Текст у лапках називається рядком. Скрипт типу Script виконується на сервері.",
+    "game": {
+      "title": "Obby-доріжка",
+      "text": "Зроби 5 платформ, кожна вища за попередню. Пройти доріжку без падіння — перший рівень гри."
+    },
+    "check": "Усі платформи мають Anchored, після Play жодна не падає, а у Output з'явилися два повідомлення."
   },
   {
-    n: 3, title: "Змінні та текст",
-    goal: "Зберігати дані у змінних і виводити їх у вікно Output.",
-    sees: "У вікні Output з'являються тексти, у яких підставлені значення змінних.",
-    steps: [
+    "n": 3,
+    "title": "Змінні та текст",
+    "goal": "Зберігати дані у змінних і виводити їх у вікно Output.",
+    "sees": "У вікні Output з'являються тексти, у яких підставлені значення змінних.",
+    "steps": [
       "У ServerScriptService створи Script (як в уроці 2).",
       "Встав код нижче: змінні name і score.",
       "Натисни Play і відкрий вікно Output.",
       "Зміни значення score на 25 і запусти гру ще раз."
     ],
-    code: {
-      where: "ServerScriptService → Script",
-      text: `local name = "Гравець"
-local score = 0
-print("Привіт, " .. name)
-score = score + 10
-print("Рахунок: " .. score)`
+    "code": {
+      "where": "ServerScriptService → Script",
+      "text": "local name = \"Гравець\"\nlocal score = 0\nprint(\"Привіт, \" .. name)\nscore = score + 10\nprint(\"Рахунок: \" .. score)"
     },
-    explain: "local створює змінну. Знак = записує в змінну нове значення. Дві крапки .. склеюють текст із текстом або числом.",
-    source: { href: "https://create.roblox.com/docs/en-us/tutorials/fundamentals/coding-1/coding-fundamentals", label: "Офіційний курс Roblox: основи коду" },
-    game: { title: "Лічильник очок", text: "Учень додає очки за кожну дію (наприклад, за кожен стрибок) і виводить рахунок у вікно Output." },
-    check: "У Output з'явився рахунок 10, а після зміни значення — новий рахунок."
+    "explain": "local створює змінну. Знак = записує в змінну нове значення. Дві крапки .. склеюють текст із текстом або числом.",
+    "source": {
+      "href": "https://create.roblox.com/docs/en-us/tutorials/fundamentals/coding-1/coding-fundamentals",
+      "label": "Офіційний курс Roblox: основи коду"
+    },
+    "game": {
+      "title": "Лічильник очок",
+      "text": "Учень додає очки за кожну дію (наприклад, за кожен стрибок) і виводить рахунок у вікно Output."
+    },
+    "check": "У Output з'явився рахунок 10, а після зміни значення — новий рахунок."
   },
   {
-    n: 4, title: "Змінюємо колір деталі скриптом",
-    goal: "Змінювати властивості деталі, наприклад колір, за допомогою коду.",
-    sees: "Деталь змінює колір після натискання Play.",
-    steps: [
+    "n": 4,
+    "title": "Змінюємо колір деталі скриптом",
+    "goal": "Змінювати властивості деталі, наприклад колір, за допомогою коду.",
+    "sees": "Деталь змінює колір після натискання Play.",
+    "steps": [
       "Створи Part і назви його ColorPart (поле Name у Properties).",
       "У ServerScriptService створи Script і встав код нижче.",
       "Натисни Play: деталь має стати червоною.",
       "Заміни Color3.fromRGB(255, 0, 0) на свій колір і перевір ще раз."
     ],
-    code: {
-      where: "ServerScriptService → Script (ColorPart має бути у Workspace)",
-      text: `local part = workspace.ColorPart
-part.Color = Color3.fromRGB(255, 0, 0)
-print("Колір змінено")`
+    "code": {
+      "where": "ServerScriptService → Script (ColorPart має бути у Workspace)",
+      "text": "local part = workspace.ColorPart\npart.Color = Color3.fromRGB(255, 0, 0)\nprint(\"Колір змінено\")"
     },
-    explain: "workspace.ColorPart — шлях до деталі. Крапка відкриває її властивість Color. Color3.fromRGB задає суміш червоного, зеленого й синього від 0 до 255.",
-    source: { href: "https://create.roblox.com/docs/en-us/tutorials/fundamentals/coding-1/coding-fundamentals", label: "Офіційний курс Roblox: основи коду" },
-    game: { title: "Світлофор", text: "Учень створює три деталі: червону, жовту й зелену. Скрипт міняє їх колір по черзі кожні 2 секунди." },
-    check: "Після Play деталь ColorPart стала червоною, а у вікні Output з'явився текст «Колір змінено»."
+    "explain": "workspace.ColorPart — шлях до деталі. Крапка відкриває її властивість Color. Color3.fromRGB задає суміш червоного, зеленого й синього від 0 до 255.",
+    "source": {
+      "href": "https://create.roblox.com/docs/en-us/tutorials/fundamentals/coding-1/coding-fundamentals",
+      "label": "Офіційний курс Roblox: основи коду"
+    },
+    "game": {
+      "title": "Світлофор",
+      "text": "Учень створює три деталі: червону, жовту й зелену. Скрипт міняє їх колір по черзі кожні 2 секунди."
+    },
+    "check": "Після Play деталь ColorPart стала червоною, а у вікні Output з'явився текст «Колір змінено»."
   },
   {
-    n: 5, title: "Обертова платформа",
-    goal: "Обертати деталь у коді через CFrame і повторювати дію циклом while.",
-    sees: "Платформа повільно крутиться навколо своєї осі.",
-    steps: [
+    "n": 5,
+    "title": "Обертова платформа",
+    "goal": "Обертати деталь у коді через CFrame і повторювати дію циклом while.",
+    "sees": "Платформа повільно крутиться навколо своєї осі.",
+    "steps": [
       "Створи Part, назви його Rotator і увімкни Anchored.",
       "Всередині Rotator створи Script (натисни + на деталі → Script).",
       "Встав код нижче і натисни Play.",
       "Зміни math.rad(1) на math.rad(3) і порівняй швидкість."
     ],
-    code: {
-      where: "Rotator → Script (всередині деталі)",
-      text: `local part = script.Parent
-
-while true do
-    part.CFrame = part.CFrame * CFrame.Angles(0, math.rad(1), 0)
-    task.wait()
-end`
+    "code": {
+      "where": "Rotator → Script (всередині деталі)",
+      "text": "local part = script.Parent\n\nwhile true do\n    part.CFrame = part.CFrame * CFrame.Angles(0, math.rad(1), 0)\n    task.wait()\nend"
     },
-    explain: "script.Parent — деталь, всередині якої лежить скрипт. CFrame описує позицію і поворот. CFrame.Angles(0, math.rad(1), 0) повертає деталь на 1 градус навколо осі Y. task.wait() без числа чекає один кадр.",
-    game: { title: "Карусель", text: "Зроби 3 обертові платформи з різною швидкістю. Гравець має перейти з однієї на іншу, не впавши." },
-    check: "Платформа безперервно обертається, не зупиняючись."
-  },
-  {
-    n: 6, title: "Лава",
-    goal: "Реагувати на дотик через подію Touched і змінювати здоров'я персонажа.",
-    sees: "Персонаж гине при контакті з лавою.",
-    steps: [
-      "Створи Part, назви його Lava і зроби червоним.",
-      "Всередині Lava створи Script і встав код нижче.",
-      "Натисни Play і зістрибни на лаву.",
-      "Заміни Health = 0 на Health = 50 і поясни, що змінилося."
-    ],
-    code: {
-      where: "Lava → Script (всередині деталі)",
-      text: `local part = script.Parent
-
-part.Touched:Connect(function(hit)
-    local humanoid = hit.Parent:FindFirstChild("Humanoid")
-    if humanoid then
-        humanoid.Health = 0
-    end
-end)`
+    "explain": "script.Parent — деталь, всередині якої лежить скрипт. CFrame описує позицію і поворот. CFrame.Angles(0, math.rad(1), 0) повертає деталь на 1 градус навколо осі Y. task.wait() без числа чекає один кадр.",
+    "game": {
+      "title": "Карусель",
+      "text": "Зроби 3 обертові платформи з різною швидкістю. Гравець має перейти з однієї на іншу, не впавши."
     },
-    explain: "Touched — подія, яка спрацьовує, коли деталь торкається іншої. hit — деталь, що торкнулася. FindFirstChild шукає Humanoid, тобто персонажа, щоб не реагувати на інші блоки.",
-    game: { title: "Лава-пастка", text: "Зроби 5 платформ, між якими є лава. Пройти доріжку без падіння — мета гравця." },
-    check: "Персонаж гине при контакті з лавою."
-  },
-  {
-    n: 7, title: "Умова if/then: зелена платформа",
-    goal: "Виконувати різний код залежно від того, чи правдива умова.",
-    sees: "Платформа стає зеленою, якщо score не менший за 10, і червоною, якщо менший.",
-    steps: [
-      "Створи Part і назви його CheckPart.",
-      "У ServerScriptService створи Script і встав код нижче.",
-      "Натисни Play і перевір колір платформи.",
-      "Зміни score на 5 — колір має стати червоним."
-    ],
-    code: {
-      where: "ServerScriptService → Script (CheckPart має бути у Workspace)",
-      text: `local part = workspace.CheckPart
-local score = 10
-
-if score >= 10 then
-    part.Color = Color3.fromRGB(0, 255, 0)
-else
-    part.Color = Color3.fromRGB(255, 0, 0)
-end`
-    },
-    explain: "if перевіряє умову. Якщо вона правдива, виконується код до else, інакше — код після else. Знак >= означає «більше або дорівнює».",
-    source: { href: "https://create.roblox.com/docs/en-us/tutorials/fundamentals/coding-3/intro-to-if-statements", label: "Офіційний урок Roblox: if-умови" },
-    game: { title: "Перевірка сейфа", text: "Учень задає правильний код-число. Якщо гравець вводить його, платформа стає зеленою і відчиняє прохід." },
-    check: "При score = 10 платформа зелена, а при score = 5 — червона."
-  },
-  {
-    n: 8, title: "Платформи, що зникають",
-    goal: "Використати змінну-перемикач, if і task.wait, щоб платформа зникала і з'являлася знову.",
-    sees: "Платформа зникає на 2 секунди після дотику, потім повертається.",
-    steps: [
-      "Створи Part, назви його Vanish і увімкни Anchored.",
-      "Всередині Vanish створи Script і встав код нижче.",
-      "Натисни Play і стань на платформу.",
-      "Зміни task.wait(2) на task.wait(4) і перевір різницю."
-    ],
-    code: {
-      where: "Vanish → Script (всередині деталі)",
-      text: `local part = script.Parent
-local active = true
-
-part.Touched:Connect(function(hit)
-    if active == false then
-        return
-    end
-    active = false
-    part.Transparency = 1
-    part.CanCollide = false
-    task.wait(2)
-    part.Transparency = 0
-    part.CanCollide = true
-    active = true
-end)`
-    },
-    explain: "active — змінна-перемикач: поки платформа зникла, нові дотики ігноруються. if перевіряє умову, return виходить з функції. CanCollide = false означає, що крізь деталь можна пройти.",
-    game: { title: "Стрибок у темряві", text: "Зроби 6 зникаючих платформ різної довжини. Пройти до фінішу, не впавши в прірву." },
-    check: "Платформа зникає після дотику і повертається через 2 секунди."
-  },
-  {
-    n: 9, title: "Цикли: мигаюча лампа",
-    goal: "Повторювати дії кілька разів за допомогою циклу for.",
-    sees: "Лампа миготить жовтим і сірим кольором кілька разів після Play.",
-    steps: [
-      "Створи Part і назви його Lamp.",
-      "У ServerScriptService створи Script і встав код нижче.",
-      "Натисни Play і подивися на лампу.",
-      "Зміни 10 у рядку for на 4 — лампа миготітиме менше разів."
-    ],
-    code: {
-      where: "ServerScriptService → Script (Lamp має бути у Workspace)",
-      text: `local lamp = workspace.Lamp
-
-for i = 1, 10 do
-    lamp.Color = Color3.fromRGB(255, 220, 0)
-    task.wait(0.5)
-    lamp.Color = Color3.fromRGB(60, 60, 60)
-    task.wait(0.5)
-end`
-    },
-    explain: "for i = 1, 10 do повторює код до end десять разів. task.wait(0.5) робить паузу в півсекунди.",
-    source: { href: "https://create.roblox.com/docs/en-us/tutorials/fundamentals/coding-4/landing", label: "Офіційний курс Roblox: цикли" },
-    game: { title: "Мигалка поліції", text: "Учень додає другу лампу, яка миготить червоним у протифазі, тобто коли перша сіра." },
-    check: "Лампа змінила колір 10 разів і зупинилася."
-  },
-  {
-    n: 10, title: "Платформа, що рухається",
-    goal: "Переміщувати деталь плавно за допомогою TweenService.",
-    sees: "Платформа їде вперед і назад.",
-    steps: [
-      "Створи Part, назви його Mover і увімкни Anchored.",
-      "Всередині Mover створи Script і встав код нижче.",
-      "Натисни Play і спостерігай за рухом.",
-      "Зміни 20 на 40 у Vector3.new і порівняй відстань."
-    ],
-    code: {
-      where: "Mover → Script (всередині деталі)",
-      text: `local TweenService = game:GetService("TweenService")
-local part = script.Parent
-
-local startPosition = part.Position
-local endPosition = startPosition + Vector3.new(20, 0, 0)
-
-local info = TweenInfo.new(3, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true)
-local tween = TweenService:Create(part, info, {Position = endPosition})
-tween:Play()`
-    },
-    explain: "TweenInfo задає тривалість (3 секунди), стиль руху, кількість повторів (-1 означає безкінечно) і те, що рух повертається назад (true). Create створює анімацію, Play її запускає.",
-    game: { title: "Міст", text: "Зроби 3 платформи, які їдуть у різні боки. Гравець має перетнути міст, ставши на рухомі блоки в правильний момент." },
-    check: "Платформа плавно їде на 20 блоків уперед і назад."
-  },
-  {
-    n: 11, title: "Платформи, що падають",
-    goal: "Змінювати властивості деталі після дотику: Anchored, BrickColor і Material.",
-    sees: "Після дотику платформа стає неоновою червоною і падає вниз.",
-    steps: [
-      "Створи Part, назви його Falling і увімкни Anchored.",
-      "Всередині Falling створи Script і встав код нижче.",
-      "Натисни Play і стань на платформу.",
-      "Зміни Enum.Material.Neon на Enum.Material.Glass і порівняй."
-    ],
-    code: {
-      where: "Falling → Script (всередині деталі)",
-      text: `local part = script.Parent
-
-part.Touched:Connect(function(hit)
-    if hit.Parent and hit.Parent:FindFirstChild("Humanoid") then
-        part.Anchored = false
-        part.BrickColor = BrickColor.new("Really red")
-        part.Material = Enum.Material.Neon
-    end
-end)`
-    },
-    explain: "Anchored = false вмикає фізику, і деталь починає падати. BrickColor.new задає готовий колір Roblox. Enum.Material.Neon — матеріал, який світиться.",
-    game: { title: "Падаючий парк", text: "Зроби 5 падаючих платформ. Гравець має проскочити їх до того, як вони впадуть." },
-    check: "Після дотику платформа змінює колір і падає вниз."
-  },
-  {
-    n: 12, title: "Пружинна платформа",
-    goal: "Задати швидкість персонажу з коду, щоб підкинути його вгору.",
-    sees: "Персонаж підстрибує вгору після дотику до пружини.",
-    steps: [
-      "Створи Part, назви його Spring і зроби зеленим.",
-      "Всередині Spring створи Script і встав код нижче.",
-      "Натисни Play і стань на пружину.",
-      "Зміни 80 на 120 у Vector3.new і порівняй висоту."
-    ],
-    code: {
-      where: "Spring → Script (всередині деталі)",
-      text: `local part = script.Parent
-local POWER = 80
-
-part.Touched:Connect(function(hit)
-    local character = hit.Parent
-    local root = character and character:FindFirstChild("HumanoidRootPart")
-    if root then
-        root.AssemblyLinearVelocity = Vector3.new(0, POWER, 0)
-    end
-end)`
-    },
-    explain: "HumanoidRootPart — головна деталь персонажа. AssemblyLinearVelocity задає швидкість у напрямку, тобто по осі Y вгору. POWER — змінна, яку зручно міняти в одному місці.",
-    game: { title: "Підйом на вершину", text: "Зроби стовп із пружин і платформ. Гравець має дістатися до найвищої платформи, стрибаючи з пружин." },
-    check: "Персонаж підлітає вгору після дотику до пружини."
-  },
-  {
-    n: 13, title: "Анімація деталі з TweenService",
-    goal: "Плавно переміщувати деталь за допомогою TweenService.",
-    sees: "Платформа плавно піднімається і опускається після натискання Play.",
-    steps: [
-      "Створи Part, назви його MovingPart, підніми над землею і увімкни Anchored у Properties.",
-      "У ServerScriptService створи Script і встав код нижче.",
-      "Натисни Play і спостерігай рух.",
-      "Зміни 10 у Vector3.new(0, 10, 0) на 20 — підйом стане вищим."
-    ],
-    code: {
-      where: "ServerScriptService → Script (MovingPart має бути у Workspace)",
-      text: `local TweenService = game:GetService("TweenService")
-local part = workspace.MovingPart
-
-local info = TweenInfo.new(2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
-local goal = { Position = part.Position + Vector3.new(0, 10, 0) }
-
-TweenService:Create(part, info, goal):Play()`
-    },
-    explain: "TweenInfo задає тривалість (2 секунди) і стиль руху. Число -1 означає нескінченний повтор, true — рух туди й назад.",
-    game: { title: "Ліфт", text: "Учень будує платформу-ліфт, на яку стає персонаж, і вона їде вгору й униз." },
-    check: "Платформа плавно рухається вгору й униз без ривків."
-  },
-  {
-    n: 14, title: "Платформа після натискання",
-    goal: "Реагувати на клік миші через ClickDetector і змінювати видимість деталі.",
-    sees: "Після натискання з'являється платформа, по якій можна стрибнути.",
-    steps: [
-      "Створи Part, назви його ClickBlock і зроби блакитним.",
-      "Всередині ClickBlock додай ClickDetector (натисни + → ClickDetector).",
-      "Всередині ClickBlock створи Script і встав код нижче.",
-      "Натисни Play, пройди повз платформу і клікни по ній."
-    ],
-    code: {
-      where: "ClickBlock → Script (всередині деталі)",
-      text: `local part = script.Parent
-local clickDetector = part:WaitForChild("ClickDetector")
-
-part.Transparency = 1
-part.CanCollide = false
-
-clickDetector.MouseClick:Connect(function()
-    part.Transparency = 0
-    part.CanCollide = true
-end)`
-    },
-    explain: "MouseClick — подія кліку по ClickDetector. Спочатку деталь невидима і не заважає, після кліку вона стає видимою і твердою. WaitForChild чекає, поки ClickDetector з'явиться.",
-    game: { title: "Три ключі", text: "Розстав 3 кнопки-ключі на карті. Після кожного кліку з'являється сходинка. Всі три потрібні, щоб піднятися до енергокристала." },
-    check: "Після кліку платформа з'являється, і по ній можна стрибнути."
-  },
-  {
-    n: 15, title: "Енергокристал",
-    goal: "Визначити дотик гравця до кристала, вивести повідомлення і не зараховувати перемогу двічі.",
-    sees: "Після дотику до кристала з'являється повідомлення, а кристал стає напівпрозорим.",
-    steps: [
-      "Створи Part, назви його Energy і зроби фіолетовим.",
-      "Всередині Energy створи Script і встав код нижче.",
-      "Натисни Play і торкнися кристала.",
-      "Перевір вікно Output і спробуй торкнутися кристала ще раз."
-    ],
-    code: {
-      where: "Energy → Script (всередині деталі)",
-      text: `local crystal = script.Parent
-local active = true
-
-crystal.Touched:Connect(function(hit)
-    local humanoid = hit.Parent and hit.Parent:FindFirstChild("Humanoid")
-    if humanoid and active then
-        active = false
-        print("Вітаємо! Ти знайшов енергокристал!")
-        crystal.Transparency = 0.5
-    end
-end)`
-    },
-    explain: "active не дає засчитати перемогу двічі. Перевірка hit.Parent потрібна, бо деталь може не мати батьківського об'єкта.",
-    game: { title: "Полювання на кристал", text: "Гравці шукають енергокристал на карті. Перший, хто торкнувся, отримує повідомлення про перемогу." },
-    check: "Повідомлення з'являється один раз, навіть при повторному дотику."
-  },
-  {
-    n: 16, title: "Чекпоінти",
-    goal: "Запам'ятовувати, де гравець пройшов контрольну точку, щоб він відроджувався там після падіння.",
-    sees: "Після падіння персонаж з'являється не на старті, а на останньому чекпоінті.",
-    steps: [
-      "Встав SpawnLocation (вкладка Model → Spawn) і розміть його як чекпоінт на шляху.",
-      "Всередині SpawnLocation створи Script і встав код нижче.",
-      "Натисни Play, пройди до чекпоінта, потім впади з платформи.",
-      "Додай ще один чекпоінт і перевір, що відродження змінюється."
-    ],
-    code: {
-      where: "SpawnLocation → Script (всередині деталі)",
-      text: `local checkpoint = script.Parent
-local Players = game:GetService("Players")
-
-checkpoint.Touched:Connect(function(hit)
-    local player = Players:GetPlayerFromCharacter(hit.Parent)
-    if player then
-        player.RespawnLocation = checkpoint
-    end
-end)`
-    },
-    explain: "RespawnLocation — місце, де гравець з'явиться після загибелі. Ми записуємо туди останній чекпоінт, який гравець торкнувся.",
-    game: { title: "Зірка-чекпоінт", text: "Розстав 3 чекпоінти на шляху. Однокласник має пройти шлях, не повертаючись на старт після кожного падіння." },
-    check: "Після падіння персонаж з'являється на останньому чекпоінті."
-  },
-  {
-    n: 17, title: "Лідерборд перемог",
-    goal: "Створити для кожного гравця лічильник перемог, який видно у списку гравців.",
-    sees: "У списку гравців з'являється колонка «Перемоги», яка росте після дотику до енергокристала.",
-    steps: [
-      "У ServerScriptService створи Script і встав код лідерборду.",
-      "Заміни скрипт енергокристала з уроку 15 на код з другого блоку.",
-      "Натисни Play, торкнися кристала і відкрий список гравців (клавіша Tab).",
-      "Перевір, що лічильник зріс на 1."
-    ],
-    code: {
-      where: "ServerScriptService → Script (лідерборд)",
-      text: `local Players = game:GetService("Players")
-
-Players.PlayerAdded:Connect(function(player)
-    local stats = Instance.new("Folder")
-    stats.Name = "leaderstats"
-    stats.Parent = player
-
-    local wins = Instance.new("IntValue")
-    wins.Name = "Перемоги"
-    wins.Value = 0
-    wins.Parent = stats
-end)`
-    },
-    code2: {
-      where: "Energy → Script (оновлений, замість коду з уроку 15)",
-      text: `local Players = game:GetService("Players")
-local crystal = script.Parent
-local active = true
-
-crystal.Touched:Connect(function(hit)
-    local player = Players:GetPlayerFromCharacter(hit.Parent)
-    if player and active then
-        active = false
-        local wins = player.leaderstats.Перемоги
-        wins.Value = wins.Value + 1
-        print("Вітаємо! Ти знайшов енергокристал!")
-        crystal.Transparency = 0.5
-    end
-end)`
-    },
-    explain: "Players:GetPlayerFromCharacter знаходить гравця за його персонажем. Папка leaderstats з'являється у списку гравців автоматично.",
-    game: { title: "Таблиця перемог", text: "Клас грає по черзі. Після кожного раунду учні дивляться, у кого більше перемог у списку гравців." },
-    check: "Лічильник «Перемоги» збільшується на 1 після кожного дотику."
-  },
-  {
-    n: 18, title: "Збираємо шлях до енергокристала",
-    goal: "Поєднати механіки з попередніх уроків в один шлях від старту до енергокристала.",
-    sees: "Повна карта: старт, обертові платформи, лава, зникаючі й рухомі платформи, пружина, кнопки, чекпоінти і фінальний енергокристал.",
-    steps: [
-      "Напиши план шляху на одну сторінку: старт, порядок механік, місце енергокристала.",
-      "Розстав механіки так, щоб складність зростала від старту до фінішу.",
-      "Постав 2–3 чекпоінти з уроку 16 між складними ділянками.",
-      "Постав енергокристал з уроку 15 і лідерборд з уроку 17 у фінальній зоні.",
-      "Пройди шлях сам від початку до кінця і запиши, що було складно."
-    ],
-    game: { title: "Перший шлях", text: "Однокласник проходить шлях від старту до енергокристала і оцінює складність від 1 до 5. Найбільш складна ділянка потребує ще одного чекпоінта." },
-    check: "Шлях можна пройти від старту до енергокристала без помилок у вікні Output."
-  },
-  {
-    n: 19, title: "Подвійний стрибок",
-    goal: "Розділити код на клієнтський (LocalScript) і зрозуміти стани Humanoid.",
-    sees: "Персонаж може стрибнути вдруге прямо в повітрі.",
-    source: { label: "Схема завдання: ua.excklusiveit.com", href: "https://ua.excklusiveit.com/podviinyi-strybok-roblox-skrypt/" },
-    steps: [
-      "Знайди StarterPlayer → StarterCharacterScripts.",
-      "Створи LocalScript і назви його DoubleJump.",
-      "Встав код нижче.",
-      "Натисни Play і стрибни двічі пробілом.",
-      "Зміни MAX_EXTRA_JUMPS на 2 і отримай потрійний стрибок."
-    ],
-    code: {
-      where: "StarterPlayer → StarterCharacterScripts → LocalScript",
-      text: `local UserInputService = game:GetService("UserInputService")
-local player = game.Players.LocalPlayer
-local character = player.Character or player.CharacterAdded:Wait()
-local humanoid = character:WaitForChild("Humanoid")
-
-local MAX_EXTRA_JUMPS = 1
-local jumpsLeft = MAX_EXTRA_JUMPS
-
-humanoid.StateChanged:Connect(function(oldState, newState)
-    if newState == Enum.HumanoidStateType.Landed then
-        jumpsLeft = MAX_EXTRA_JUMPS
-    end
-end)
-
-UserInputService.JumpRequest:Connect(function()
-    if humanoid:GetState() == Enum.HumanoidStateType.Freefall and jumpsLeft > 0 then
-        jumpsLeft = jumpsLeft - 1
-        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
-    end
-end)`
-    },
-    explain: "LocalScript виконується на пристрої гравця, тому керування стрибком відгукується миттєво. StateChanged стежить за станом персонажа. Стан Landed означає приземлення, і тоді лічильник стрибків відновлюється.",
-    game: { title: "Паркур", text: "Пройди доріжку з 6 платформ, де на деяких треба стрибнути двічі, щоб дістатися до фінішу." },
-    check: "Другий стрибок працює у повітрі, а після приземлення знову доступний."
-  },
-  {
-    n: 20, title: "Текст на екрані",
-    goal: "Створити ScreenGui з TextLabel і показувати в ньому значення з лідерборду.",
-    sees: "У верхній частині екрана написано кількість перемог, і вона оновлюється сама.",
-    steps: [
-      "У StarterGui натисни + → ScreenGui.",
-      "Всередині ScreenGui додай TextLabel і назви його Label.",
-      "Всередині ScreenGui створи LocalScript і встав код нижче.",
-      "Натисни Play, торкнися енергокристала і подивись на текст."
-    ],
-    code: {
-      where: "StarterGui → ScreenGui → LocalScript",
-      text: `local label = script.Parent:WaitForChild("Label")
-local player = game.Players.LocalPlayer
-local wins = player:WaitForChild("leaderstats"):WaitForChild("Перемоги")
-
-local function update()
-    label.Text = "Перемоги: " .. wins.Value
-end
-
-wins.Changed:Connect(update)
-update()`
-    },
-    explain: "LocalScript бачить лише свій екран. Changed — подія, яка спрацьовує, коли значення змінилося. Ми викликаємо update один раз на старті, щоб текст одразу показав поточне значення.",
-    game: { title: "Табло на екрані", text: "Учні змагаються, хто першим набере 3 перемоги. Текст на екрані показує прогрес кожного." },
-    check: "Текст на екрані змінюється після кожної перемоги."
-  },
-  {
-    n: 21, title: "Кнопка, що відкриває двері",
-    goal: "Передати дію від гравця на сервер через RemoteEvent, щоб змінити світ для всіх.",
-    sees: "Натискання кнопки відкриває двері, які бачать усі гравці на сервері.",
-    steps: [
-      "У ReplicatedStorage натисни + → RemoteEvent і назви його OpenDoor.",
-      "У Workspace створи Part, назви його Door, увімкни Anchored, розмір 6 × 8 × 1.",
-      "У ServerScriptService створи Script і встав серверний код.",
-      "У ScreenGui з уроку 20 створи TextButton і LocalScript з клієнтським кодом."
-    ],
-    code: {
-      where: "ServerScriptService → Script (сервер)",
-      text: `local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local openEvent = ReplicatedStorage:WaitForChild("OpenDoor")
-local door = workspace:WaitForChild("Door")
-
-openEvent.OnServerEvent:Connect(function(player)
-    door.CanCollide = false
-    door.Transparency = 0.8
-end)`
-    },
-    code2: {
-      where: "ScreenGui → LocalScript (клієнт)",
-      text: `local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local openEvent = ReplicatedStorage:WaitForChild("OpenDoor")
-local button = script.Parent:WaitForChild("TextButton")
-
-button.MouseButton1Click:Connect(function()
-    openEvent:FireServer()
-end)`
-    },
-    explain: "Клієнт не може змінити Door для всіх гравців, тому він надсилає запит FireServer, а сервер його виконує. OnServerEvent отримує гравця, який надіслав запит.",
-    game: { title: "Двері з ключем", text: "Зроби три кнопки на різних місцях. Двері відкриваються, коли гравець натискає всі три." },
-    check: "Після натискання кнопки двері стають прозорими, і персонаж проходить крізь них."
-  },
-  {
-    n: 22, title: "Монети",
-    goal: "Збирати монети, додавати їх до лічильника гравця і знищувати деталь після збору.",
-    sees: "Монета зникає після збору, а лічильник «Монети» у списку гравців росте.",
-    steps: [
-      "Створи Part, назви його Coin, зроби жовтим і в Properties вибери Shape: Ball.",
-      "У коді лідерборду з уроку 17 додай ще один IntValue з назвою Монети.",
-      "Всередині Coin створи Script і встав код нижче.",
-      "Натисни Play, збери монету і перевір список гравців."
-    ],
-    code: {
-      where: "Coin → Script (всередині деталі)",
-      text: `local Players = game:GetService("Players")
-local coin = script.Parent
-
-coin.Touched:Connect(function(hit)
-    local player = Players:GetPlayerFromCharacter(hit.Parent)
-    if player then
-        local coins = player.leaderstats.Монети
-        coins.Value = coins.Value + 1
-        coin:Destroy()
-    end
-end)`
-    },
-    explain: "Destroy видаляє деталь зі світу, тож монету не можна зібрати двічі. Значення Монети зберігається в leaderstats, тому його бачить сам гравець і всі в списку.",
-    game: { title: "60 секунд", text: "Збери якомога більше монет за хвилину. Лічильник у списку гравців показує результат кожного учня." },
-    check: "Після збору монети значення «Монети» збільшується на 1, а монета зникає."
-  },
-  {
-    n: 23, title: "Функції і цикли",
-    goal: "Написати функцію і повторити дію циклом for, щоб створювати багато однакових платформ.",
-    sees: "Ряд із 10 платформ, який створює код одним викликом.",
-    steps: [
-      "У ServerScriptService створи Script і встав код нижче.",
-      "Натисни Play і подивись, як з'являється ряд платформ.",
-      "Зміни виклик makeRow(10) на makeRow(20).",
-      "Зміни відстань між платформами (число 6) і порівняй."
-    ],
-    code: {
-      where: "ServerScriptService → Script",
-      text: `local function makeRow(count)
-    for i = 1, count do
-        local block = Instance.new("Part")
-        block.Size = Vector3.new(4, 1, 4)
-        block.Position = Vector3.new(i * 6, 10, 0)
-        block.Anchored = true
-        block.Parent = workspace
-    end
-end
-
-makeRow(10)`
-    },
-    explain: "function — іменована дія, яку можна викликати скільки завгодно разів. for i = 1, count do — повтор count разів, а i на кожному кроці дорівнює 1, 2, 3 і далі. Vector3 — три числа: ширина, висота, глибина або координати.",
-    game: { title: "Доріжка-генератор", text: "Учні пишуть функцію, яка створює доріжку довжиною, яку вибере гравець. Найдовша доріжка, яка не падає, перемагає." },
-    check: "Після Play з'являється ряд з 10 платформ."
-  },
-  {
-    n: 24, title: "Бонус: прискорення гравця",
-    goal: "Змінювати швидкість персонажа, коли він торкається деталі.",
-    sees: "Після торкання бонус-платформи персонаж біжить швидше.",
-    steps: [
-      "Створи Part і назви його SpeedPad.",
-      "Всередині SpeedPad створи Script (натисни + → Script).",
-      "Встав код нижче і натисни Play.",
-      "Стань на SpeedPad і побіжи: швидкість має зрости."
-    ],
-    code: {
-      where: "SpeedPad → Script (Script всередині деталі)",
-      text: `local pad = script.Parent
-
-pad.Touched:Connect(function(hit)
-    local humanoid = hit.Parent:FindFirstChildOfClass("Humanoid")
-    if humanoid then
-        humanoid.WalkSpeed = 32
-    end
-end)`
-    },
-    explain: "Touched спрацьовує, коли деталь торкається чогось. if перевіряє, що торкнувся саме персонаж, у якого є Humanoid. Стандартна швидкість — 16.",
-    source: { href: "https://create.roblox.com/docs/en-us/tutorials/fundamentals/coding-3/powerups-with-if-statements", label: "Офіційний урок Roblox: бонуси з if" },
-    game: { title: "Гонка бонусів", text: "Учні розставляють 5 бонус-платформ на трасі й змагаються, хто першим дійде до фінішу." },
-    check: "Персонаж біжить помітно швидше після торкання SpeedPad."
-  },
-  {
-    n: 25, title: "Таймер проходження",
-    goal: "Показувати на екрані, скільки секунд гравець проходить карту.",
-    sees: "На екрані з'являється таймер, який рахує секунди від початку гри.",
-    steps: [
-      "У StarterGui → ScreenGui додай TextLabel і назви його Timer.",
-      "Всередині ScreenGui створи LocalScript і встав код нижче.",
-      "Натисни Play і спостерігай за таймером.",
-      "Зміни task.wait(1) на task.wait(0.5) і порівняй, що відбувається."
-    ],
-    code: {
-      where: "StarterGui → ScreenGui → LocalScript",
-      text: `local label = script.Parent:WaitForChild("Timer")
-local startTime = os.clock()
-
-while true do
-    local seconds = math.floor(os.clock() - startTime)
-    label.Text = "Час: " .. seconds .. " с"
-    task.wait(1)
-end`
-    },
-    explain: "os.clock() повертає кількість секунд від запуску гри. Різниця між поточним і початковим часом — скільки минуло. math.floor відкидає дробову частину.",
-    game: { title: "Гонка з годинником", text: "Учні проходять ту саму карту по черзі. Виграє той, хто має найменший час, якщо всі пройшли до кінця." },
-    check: "Таймер на екрані рахує секунди і не зупиняється."
-  },
-  {
-    n: 26, title: "Звуки і ефекти",
-    goal: "Відтворювати звук у момент події і зрозуміти, як звук прив'язаний до деталі.",
-    sees: "Під час збору енергокристала чути звук перемоги.",
-    steps: [
-      "Всередині Energy з уроку 15 додай Sound (натисни + → Sound).",
-      "У Toolbox обери звук перемоги і встав його SoundId у Properties Sound.",
-      "Заміни код Energy на код нижче.",
-      "Натисни Play і торкнися кристала."
-    ],
-    code: {
-      where: "Energy → Script (всередині деталі)",
-      text: `local crystal = script.Parent
-local sound = crystal:WaitForChild("Sound")
-local active = true
-
-crystal.Touched:Connect(function(hit)
-    if active then
-        active = false
-        sound:Play()
-    end
-end)`
-    },
-    explain: "Sound — об'єкт звуку, який живе всередині деталі, тому звучить з її місця. Play запускає відтворення в момент події. WaitForChild чекає, поки звук з'явиться.",
-    game: { title: "Мелодія перемоги", text: "Кожен учень обирає свій звук перемоги для енергокристала. Клас голосує за найкращий." },
-    check: "Під час дотику до кристала грає звук."
-  },
-  {
-    n: 27, title: "Інвентар гравця: масив",
-    goal: "Зберігати кілька предметів в одній змінній-списку (масиві).",
-    sees: "У вікні Output з'являється список речей у рюкзаку гравця.",
-    steps: [
-      "У ServerScriptService створи Script.",
-      "Встав код нижче і натисни Play.",
-      "Додай ще один предмет через table.insert і перевір Output.",
-      "Пройдися по списку циклом for і виведи кожен предмет."
-    ],
-    code: {
-      where: "ServerScriptService → Script",
-      text: `local inventory = {}
-
-table.insert(inventory, "Меч")
-table.insert(inventory, "Ключ")
-
-print("У рюкзаку речей: " .. #inventory)
-
-for i, item in ipairs(inventory) do
-    print(i, item)
-end`
-    },
-    explain: "{} — порожній масив. table.insert додає елемент у кінець списку. # показує кількість елементів, а ipairs перебирає їх по черзі.",
-    source: { href: "https://create.roblox.com/docs/en-us/tutorials/fundamentals/coding-5/landing", label: "Офіційний курс Roblox: таблиці й масиви" },
-    game: { title: "Збір монет", text: "Учень розставляє в грі 5 монет. Кожна монета додається в масив inventory, а наприкінці в Output виводиться список зібраного." },
-    check: "У Output з'явилися обидва предмети з їхніми номерами."
-  },
-  {
-    n: 28, title: "Два рівні",
-    goal: "Переносити гравця на інший рівень після проходження першого, використовуючи PivotTo.",
-    sees: "Після енергокристала першого рівня персонаж телепортується на старт другого рівня.",
-    steps: [
-      "Створи Part, назви його Level2Spawn і постав його далеко від першого рівня.",
-      "Всередині Energy з уроку 15 створи Script з кодом нижче (або додай логіку до вже наявного скрипта).",
-      "Натисни Play, пройди перший рівень до енергокристала.",
-      "Перевір, що персонаж опинився на Level2Spawn."
-    ],
-    code: {
-      where: "Energy → Script (всередині деталі)",
-      text: `local Players = game:GetService("Players")
-local crystal = script.Parent
-local level2Spawn = workspace:WaitForChild("Level2Spawn")
-local active = true
-
-crystal.Touched:Connect(function(hit)
-    local character = hit.Parent
-    local player = Players:GetPlayerFromCharacter(character)
-    if player and active then
-        active = false
-        character:PivotTo(level2Spawn.CFrame + Vector3.new(0, 5, 0))
-    end
-end)`
-    },
-    explain: "PivotTo переміщує весь персонаж разом із частинами тіла. Level2Spawn.CFrame — позиція та поворот деталі, а + Vector3.new(0, 5, 0) піднімає персонажа над нею, щоб він не провалився.",
-    game: { title: "Другий рівень", text: "Учні роблять два рівні: легкий і складний. Гравець проходить перший, щоб відкрити другий." },
-    check: "Після енергокристала персонаж з'являється над Level2Spawn."
-  },
-  {
-    n: 29, title: "Фінальний проєкт: мінігра з двома рівнями",
-    goal: "Зібрати міні-гру з усіх тем: два рівні, рахунок, таймер, звук і кнопки.",
-    sees: "Готова гра з двома рівнями, лідербордом, таймером і звуками, яку можна пройти від старту до другого енергокристала.",
-    steps: [
-      "Напиши план на одну сторінку: ідея гри, механіки кожного рівня, умови перемоги.",
-      "Збери перший рівень з уроків 1–18, а другий — з уроків 19–28.",
-      "Додай таймер з уроку 25 і текст перемог з уроку 20.",
-      "Додай звук з уроку 26 до обох енергокристалів.",
-      "Пройди гру сам і з однокласником, запиши 2 зауваження й виправ їх."
-    ],
-    game: { title: "Чемпіонат", text: "Учні грають у гру один одного і записують найкращий час та перемоги. Переможець отримує титул «Архітектор»." },
-    check: "Гра проходиться від старту до другого енергокристала без помилок у вікні Output."
-  },
-  {
-    n: 30, title: "Публікація і презентація",
-    goal: "Опублікувати гру в Roblox і показати її класу за 2 хвилини.",
-    sees: "Гра доступна в Roblox, а учень має коротку презентацію, яку показав класу.",
-    steps: [
-      "Перевір гру: запусти її з однокласником і зафіксуй будь-яку помилку.",
-      "Збережи проєкт і обери File → Publish to Roblox.",
-      "Заповни назву гри та опис у 2–3 реченнях.",
-      "Підготуй 2-хвилинну презентацію: що зробив, яка найскладніша механіка, що б покращив.",
-      "Покажи гру класу і запиши одне питання від однокласника."
-    ],
-    game: { title: "День презентацій", text: "Клас проходить гри одне одного і дає зворотний зв'язок: що сподобалося, що було складно." },
-    check: "Гра опублікована, а учень пройшов презентацію без технічних збоїв."
+    "check": "Платформа безперервно обертається, не зупиняючись."
   }
 ];
+/*LOCKED:BEGIN*/
+const LOCKED_INFO = [{"n":6,"title":"Лава"},{"n":7,"title":"Умова if/then: зелена платформа"},{"n":8,"title":"Платформи, що зникають"},{"n":9,"title":"Цикли: мигаюча лампа"},{"n":10,"title":"Платформа, що рухається"},{"n":11,"title":"Платформи, що падають"},{"n":12,"title":"Пружинна платформа"},{"n":13,"title":"Анімація деталі з TweenService"},{"n":14,"title":"Платформа після натискання"},{"n":15,"title":"Енергокристал"},{"n":16,"title":"Чекпоінти"},{"n":17,"title":"Лідерборд перемог"},{"n":18,"title":"Збираємо шлях до енергокристала"},{"n":19,"title":"Подвійний стрибок"},{"n":20,"title":"Текст на екрані"},{"n":21,"title":"Кнопка, що відкриває двері"},{"n":22,"title":"Монети"},{"n":23,"title":"Функції і цикли"},{"n":24,"title":"Бонус: прискорення гравця"},{"n":25,"title":"Таймер проходження"},{"n":26,"title":"Звуки і ефекти"},{"n":27,"title":"Інвентар гравця: масив"},{"n":28,"title":"Два рівні"},{"n":29,"title":"Фінальний проєкт: мінігра з двома рівнями"},{"n":30,"title":"Публікація і презентація"}];
+const LOCKED_BLOB = {"salt":"CfFrXLQ02FM4ZCzrB3HLtw==","iv":"nGYAiL7z1OIlsR2j","iter":200000,"data":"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"};
+/*LOCKED:END*/
 
 const BASE_TITLE = document.title;
 
@@ -1003,16 +378,22 @@ function codeBlock(where, text) {
 
 function buildPlan() {
   const grid = document.getElementById("planGrid");
+  grid.replaceChildren();
   MODULES.forEach(m => {
     grid.append(el("h3", { class: "module", text: m.title }));
     const row = el("div", { class: "grid" });
-    LESSONS.filter(l => l.n >= m.from && l.n <= m.to).forEach(l => {
-      row.append(el("a", { class: "week", href: "#lesson-" + l.n },
-        lessonImg(l.n),
-        el("div", { class: "num", text: "Урок " + l.n }),
-        el("h3", { text: l.title })
-      ));
-    });
+    for (let n = m.from; n <= m.to; n++) {
+      const l = LESSONS.find(x => x.n === n);
+      const info = LOCKED_INFO.find(x => x.n === n);
+      const title = l ? l.title : (info ? info.title : "");
+      if (l) {
+        row.append(el("a", { class: "week", href: "#lesson-" + n },
+          lessonImg(n), el("div", { class: "num", text: "Урок " + n }), el("h3", { text: title })));
+      } else {
+        row.append(el("a", { class: "week locked", href: "#plan", "data-lock": String(n), "aria-label": "Урок " + n + ", заблоковано" },
+          lessonImg(n), el("div", { class: "num", text: "Урок " + n }), el("h3", { text: title })));
+      }
+    }
     grid.append(row);
   });
 }
@@ -1031,7 +412,7 @@ function buildLessons() {
       el("div", { class: "lesson-wrap" },
         el("nav", { class: "lesson-nav", "aria-label": "Навігація уроком" },
           el("a", { class: "btn", href: "#plan", text: "До плану" }),
-          el("span", { class: "kicker", text: "Урок " + l.n + " з " + LESSONS.length })
+          el("span", { class: "kicker", text: "Урок " + l.n + " з " + TOTAL_LESSONS })
         ),
         el("p", { class: "kicker", text: module.title }),
         el("h2", { text: l.title }),
@@ -1057,6 +438,7 @@ function buildLessons() {
 
 function route() {
   const hash = location.hash.slice(1);
+  if (/^lesson-\d+$/.test(hash) && !document.getElementById(hash)) { openLock(); location.hash = "plan"; return; }
   const isLesson = /^lesson-\d+$/.test(hash) && document.getElementById(hash);
   const home = document.getElementById("main");
   home.hidden = !!isLesson;
@@ -1095,8 +477,53 @@ menuBtn.addEventListener("click", openPanel);
 closeBtn.addEventListener("click", closePanel);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) closePanel(); });
 
+/* ---- заблоковані уроки: тексти зашифровані й відкриваються лише з кодом доступу ---- */
+const lockDlg = document.getElementById("lockDlg");
+const lockForm = document.getElementById("lockForm");
+const lockCode = document.getElementById("lockCode");
+const lockMsg = document.getElementById("lockMsg");
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decryptLessons(code) {
+  const B = LOCKED_BLOB;
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code.trim().toUpperCase()), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(B.salt), iterations: B.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(B.iv) }, key, b64(B.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+function applyLessons(list) {
+  list.forEach(l => { if (!LESSONS.some(x => x.n === l.n)) LESSONS.push(l); });
+  LESSONS.sort((a, b) => a.n - b.n);
+  document.getElementById("lessons").replaceChildren();
+  buildLessons();
+  buildPlan();
+}
+function openLock() { lockDlg.hidden = false; lockMsg.textContent = ""; lockCode.focus(); }
+function closeLock() { lockDlg.hidden = true; }
+lockForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!lockCode.value.trim()) return;
+  lockMsg.textContent = "Перевіряю…";
+  try {
+    const list = await decryptLessons(lockCode.value);
+    try { localStorage.setItem("roblox-course-code", lockCode.value.trim()); } catch (err) {}
+    applyLessons(list);
+    lockCode.value = "";
+    closeLock();
+  } catch (err) {
+    lockMsg.textContent = "Код не підходить. Перевірте його ще раз.";
+  }
+});
+document.getElementById("lockClose").addEventListener("click", closeLock);
+lockDlg.addEventListener("click", e => { if (e.target === lockDlg) closeLock(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lockDlg.hidden) closeLock(); });
+document.getElementById("planGrid").addEventListener("click", e => {
+  if (e.target.closest("[data-lock]")) { e.preventDefault(); openLock(); }
+});
+let savedCode = null;
+try { savedCode = localStorage.getItem("roblox-course-code"); } catch (err) {}
 buildPlan();
 buildLessons();
+if (savedCode) decryptLessons(savedCode).then(applyLessons).catch(() => { try { localStorage.removeItem("roblox-course-code"); } catch (err) {} });
 window.addEventListener("hashchange", route);
 route();
 </script>
