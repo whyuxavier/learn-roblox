@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox Studio: план занять</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' fill='%23FFD23F' stroke='%23111' stroke-width='3'/%3E%3Crect x='9' y='9' width='7' height='7' fill='%23FF6B9A' stroke='%23111' stroke-width='2'/%3E%3Crect x='17' y='17' width='6' height='6' fill='%232BD17E' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF4D6; --ink:#111111; --yellow:#FFD23F; --pink:#FF6B9A;
+  --blue:#4D7CFE; --green:#2BD17E; --paper:#FFFFFF; --tint:#DDE7FF;
+  --gap:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;font-size:17px;line-height:1.55;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);
+  background-size:40px 40px;opacity:.07;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 70%);
+  mask-image:radial-gradient(ellipse at 50% 30%,#000 0%,transparent 70%)}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.4vw,52px);font-weight:900}
+h2{font-size:clamp(22px,3vw,32px);font-weight:900}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 .8em}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--gap);background:var(--yellow);border-bottom:3px solid var(--ink)}
+.brand{font-family:Unbounded,sans-serif;font-weight:900;text-decoration:none;font-size:16px}
+.burger{width:46px;height:46px;border:3px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.burger svg{width:22px;height:22px;display:block}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:800 16px "Golos Text",sans-serif;text-decoration:none;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.btn-main{background:var(--pink)}
+.btn svg{width:18px;height:18px;flex:none}
+
+.hero{max-width:1180px;margin:0 auto;padding:clamp(28px,6vw,64px) var(--gap);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:clamp(17px,1.8vw,20px);max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.hero-art svg{width:100%;height:auto;display:block;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--paper)}
+.world{animation:drop .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes drop{from{transform:translateY(-28px);opacity:0}to{transform:none;opacity:1}}
+
+.plan{max-width:1180px;margin:0 auto;padding:12px var(--gap) 72px}
+.plan>h2{margin-bottom:4px}
+.module{margin:30px 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.week{display:block;background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px;text-decoration:none;color:var(--ink);transition:transform .08s,box-shadow .08s}
+.week:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink);background:var(--yellow)}
+.week .num{font-family:Unbounded,sans-serif;font-weight:900;font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.week img{display:block;width:100%;aspect-ratio:12/5;object-fit:cover;border:3px solid var(--ink);border-radius:22px;margin-bottom:14px}
+.week h3{margin:8px 0 0;font-size:16px}
+.lesson-art{display:block;width:100%;aspect-ratio:12/5;object-fit:cover;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);margin:0 0 26px}
+
+.lesson{min-height:100vh}
+.lesson-wrap{max-width:860px;margin:0 auto;padding:28px var(--gap) 72px}
+.lesson-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.kicker{font-family:Unbounded,sans-serif;font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.lesson h2{margin-bottom:24px}
+.card{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:clamp(18px,3vw,28px);margin:0 0 26px}
+.card.game{background:var(--yellow)}
+.card.check{background:var(--tint)}
+.card h3{margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:12px 0;border-top:2px solid var(--ink)}
+ol.steps li:first-child{border-top:0;padding-top:0}
+ol.steps li::before{content:counter(s);font-family:Unbounded,sans-serif;font-weight:900;font-size:13px;background:var(--ink);color:var(--paper);width:30px;height:30px;display:grid;place-items:center}
+
+.codebox{margin-top:14px}
+pre.code{margin:0;background:var(--ink);color:#F5F5F5;padding:16px;overflow-x:auto;font:14px/1.55 ui-monospace,Consolas,"Courier New",monospace;border:3px solid var(--ink);white-space:pre}
+.copy{margin-top:12px;font:700 14px "Golos Text",sans-serif;padding:8px 14px;border:3px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.copy:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+.panel{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:var(--paper);border-left:3px solid var(--ink);box-shadow:-8px 0 0 var(--ink);z-index:20;padding:22px 24px 32px;overflow-y:auto}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.panel-head h2{font-size:22px;margin:0}
+.close{width:44px;height:44px;border:3px solid var(--ink);background:var(--pink);font:900 24px/1 Unbounded,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink);padding:0}
+.panel section{border-top:3px solid var(--ink);padding:18px 0}
+.panel section:first-of-type{border-top:0;padding-top:0}
+.panel h3{font-size:16px;margin-bottom:8px}
+.panel ol{margin:0;padding-left:20px}
+.panel li{margin-bottom:6px}
+.panel .btn{font-size:15px}
+
+.studio{border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--paper)}
+.studio-bar{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:8px 12px;font:600 13px "Golos Text",sans-serif}
+.studio-bar span{width:10px;height:10px;border-radius:50%;display:block}
+.studio-bar span:nth-child(1){background:var(--pink)}
+.studio-bar span:nth-child(2){background:var(--yellow)}
+.studio-bar span:nth-child(3){background:var(--green)}
+.studio-bar b{margin-left:auto;font-weight:600;opacity:.9}
+.studio img{display:block;width:100%;height:auto}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#main">Roblox</a>
+  <button class="burger" id="menuBtn" aria-controls="panel" aria-expanded="false" aria-label="Відкрити меню">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#111" stroke-width="3" stroke-linecap="square"/></svg>
+  </button>
+</header>
+
+<aside id="panel" class="panel" aria-labelledby="panelTitle" hidden>
+  <div class="panel-head">
+    <h2 id="panelTitle">Про курс</h2>
+    <button class="close" id="closeBtn" aria-label="Закрити меню">×</button>
+  </div>
+  <section>
+    <h3>Опис</h3>
+    <p>План занять з Roblox Studio для учнів 12–14 років: 24 уроки. Кожен урок має мету, покрокову інструкцію, код із поясненням і ігровий елемент.</p>
+  </section>
+  <section>
+    <h3>Правила</h3>
+    <ol>
+      <li>Спершу прочитай мету й те, що має побачити учень.</li>
+      <li>Копіюй код лише після того, як розібрався, що робить кожен рядок.</li>
+      <li>Зберігай проєкт після кожного уроку.</li>
+      <li>Перед переходом до наступного уроку пройди перевірку.</li>
+    </ol>
+  </section>
+  <section>
+    <h3>Репозиторій</h3>
+    <a class="btn" href="https://github.com/whyuxavier" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" fill="#FFD23F" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+      Зірка на GitHub
+    </a>
+  </section>
+</aside>
+
+<main>
+  <section id="main" class="home">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Roblox Studio: від першого блоку до власної гри</h1>
+        <p>24 уроки для учнів 12–14 років. Кожне заняття починається з мети і закінчується міні-грою, яку учень може показати класу.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#lesson-1">Почати з уроку 1</a>
+          <a class="btn" href="#plan">Увесь план</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="studio">
+          <div class="studio-bar"><span></span><span></span><span></span><b>Roblox Studio</b></div>
+          <img class="world" src="img/hero.png" alt="Персонаж у Roblox стрибає між платформами до прапорця фінішу">
+        </div>
+      </div>
+    </div>
+
+    <div class="plan" id="plan">
+      <h2>План занять</h2>
+      <p>Натисни на урок, щоб відкрити його на весь екран.</p>
+      <div id="planGrid"></div>
+    </div>
+  </section>
+
+  <div id="lessons"></div>
+</main>
+
+<script>
+const MODULES = [
+  { title: "Модуль 1 · Світ і перший код", from: 1, to: 3 },
+  { title: "Модуль 2 · Обертання і пастки", from: 4, to: 6 },
+  { title: "Модуль 3 · Рух, падіння і пружини", from: 7, to: 9 },
+  { title: "Модуль 4 · Енергокристал і шлях", from: 10, to: 14 },
+  { title: "Модуль 5 · Покращення: стрибки й інтерфейс", from: 15, to: 19 },
+  { title: "Модуль 6 · Фінальний проєкт", from: 20, to: 24 }
+];
+
+const LESSONS = [
+  {
+    n: 1, title: "Знайомство з Roblox Studio",
+    goal: "Зорієнтуватися в інтерфейсі та запустити першу гру з власною платформою.",
+    sees: "Персонаж стоїть на платформі, яку ти створив, і ходить по ній після натискання Play.",
+    steps: [
+      "Створи новий проєкт із шаблоном Baseplate.",
+      "Знайди вікна Explorer (список об'єктів) і Properties (властивості). Якщо їх немає, відкрий їх у вкладці View.",
+      "Вкладка Model → Part: додай блок. У Properties зміни Size і Color.",
+      "Натисни Play і пройдися персонажем по платформі.",
+      "Натисни Stop, щоб повернутися до редагування."
+    ],
+    game: { title: "Мапа-тур", text: "Сховай 3 кольорові блоки на полі. Однокласник має знайти їх, пройшовши по платформах." },
+    check: "Після Play персонаж стоїть на твоїй платформі й не провалюється крізь неї."
+  },
+  {
+    n: 2, title: "Будуємо світ",
+    goal: "Складати об'єкти з деталей і керувати властивостями Anchored, Material і Size.",
+    sees: "Доріжка з платформ на різній висоті, яка не падає під час Play.",
+    steps: [
+      "Вибери 3–4 деталі (Ctrl + клік) і згрупуй їх комбінацією Ctrl + G, щоб отримати Model.",
+      "Для кожної деталі в Properties увімкни Anchored, щоб вона не падала.",
+      "Для однієї деталі зміни Material на Neon.",
+      "Скопіюй деталь (Ctrl + C, Ctrl + V) і розстав копії на різній висоті.",
+      "Натисни Play і переконайся, що все стоїть на місці."
+    ],
+    game: { title: "Obby-доріжка", text: "Зроби 5 платформ, кожна вища за попередню. Пройти доріжку без падіння — перший рівень гри." },
+    check: "Усі платформи мають Anchored, і після Play жодна не падає."
+  },
+  {
+    n: 3, title: "Перший скрипт",
+    goal: "Створити Script і вивести повідомлення у вікно Output.",
+    sees: "Після Play у вікні Output з'являються тексти, які написав учень.",
+    steps: [
+      "У Explorer натисни + біля ServerScriptService → Script.",
+      "Замість порожнього рядка встав код нижче.",
+      "Відкрий вікно Output: View → Output.",
+      "Натисни Play і подивись, що з'явилося у вікні Output."
+    ],
+    code: {
+      where: "ServerScriptService → Script",
+      text: `print("Привіт, світе!")
+print("Я створив свою першу гру")`
+    },
+    explain: "print — команда, яка виводить текст у вікно Output. Текст у лапках називається рядком. Скрипт типу Script виконується на сервері.",
+    game: { title: "Вгадай вивід", text: "Учень пише 3 рядки print з власними фразами. Однокласник має вгадати порядок повідомлень ще до запуску Play." },
+    check: "У вікні Output з'явилися обидва повідомлення."
+  },
+  {
+    n: 4, title: "Обертова платформа",
+    goal: "Обертати деталь у коді через CFrame і повторювати дію циклом while.",
+    sees: "Платформа повільно крутиться навколо своєї осі.",
+    steps: [
+      "Створи Part, назви його Rotator і увімкни Anchored.",
+      "Всередині Rotator створи Script (натисни + на деталі → Script).",
+      "Встав код нижче і натисни Play.",
+      "Зміни math.rad(1) на math.rad(3) і порівняй швидкість."
+    ],
+    code: {
+      where: "Rotator → Script (всередині деталі)",
+      text: `local part = script.Parent
+
+while true do
+    part.CFrame = part.CFrame * CFrame.Angles(0, math.rad(1), 0)
+    task.wait()
+end`
+    },
+    explain: "script.Parent — деталь, всередині якої лежить скрипт. CFrame описує позицію і поворот. CFrame.Angles(0, math.rad(1), 0) повертає деталь на 1 градус навколо осі Y. task.wait() без числа чекає один кадр.",
+    game: { title: "Карусель", text: "Зроби 3 обертові платформи з різною швидкістю. Гравець має перейти з однієї на іншу, не впавши." },
+    check: "Платформа безперервно обертається, не зупиняючись."
+  },
+  {
+    n: 5, title: "Лава",
+    goal: "Реагувати на дотик через подію Touched і змінювати здоров'я персонажа.",
+    sees: "Персонаж гине при контакті з лавою.",
+    steps: [
+      "Створи Part, назви його Lava і зроби червоним.",
+      "Всередині Lava створи Script і встав код нижче.",
+      "Натисни Play і зістрибни на лаву.",
+      "Заміни Health = 0 на Health = 50 і поясни, що змінилося."
+    ],
+    code: {
+      where: "Lava → Script (всередині деталі)",
+      text: `local part = script.Parent
+
+part.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        humanoid.Health = 0
+    end
+end)`
+    },
+    explain: "Touched — подія, яка спрацьовує, коли деталь торкається іншої. hit — деталь, що торкнулася. FindFirstChild шукає Humanoid, тобто персонажа, щоб не реагувати на інші блоки.",
+    game: { title: "Лава-пастка", text: "Зроби 5 платформ, між якими є лава. Пройти доріжку без падіння — мета гравця." },
+    check: "Персонаж гине при контакті з лавою."
+  },
+  {
+    n: 6, title: "Платформи, що зникають",
+    goal: "Використати змінну-перемикач, if і task.wait, щоб платформа зникала і з'являлася знову.",
+    sees: "Платформа зникає на 2 секунди після дотику, потім повертається.",
+    steps: [
+      "Створи Part, назви його Vanish і увімкни Anchored.",
+      "Всередині Vanish створи Script і встав код нижче.",
+      "Натисни Play і стань на платформу.",
+      "Зміни task.wait(2) на task.wait(4) і перевір різницю."
+    ],
+    code: {
+      where: "Vanish → Script (всередині деталі)",
+      text: `local part = script.Parent
+local active = true
+
+part.Touched:Connect(function(hit)
+    if active == false then
+        return
+    end
+    active = false
+    part.Transparency = 1
+    part.CanCollide = false
+    task.wait(2)
+    part.Transparency = 0
+    part.CanCollide = true
+    active = true
+end)`
+    },
+    explain: "active — змінна-перемикач: поки платформа зникла, нові дотики ігноруються. if перевіряє умову, return виходить з функції. CanCollide = false означає, що крізь деталь можна пройти.",
+    game: { title: "Стрибок у темряві", text: "Зроби 6 зникаючих платформ різної довжини. Пройти до фінішу, не впавши в прірву." },
+    check: "Платформа зникає після дотику і повертається через 2 секунди."
+  },
+  {
+    n: 7, title: "Платформа, що рухається",
+    goal: "Переміщувати деталь плавно за допомогою TweenService.",
+    sees: "Платформа їде вперед і назад.",
+    steps: [
+      "Створи Part, назви його Mover і увімкни Anchored.",
+      "Всередині Mover створи Script і встав код нижче.",
+      "Натисни Play і спостерігай за рухом.",
+      "Зміни 20 на 40 у Vector3.new і порівняй відстань."
+    ],
+    code: {
+      where: "Mover → Script (всередині деталі)",
+      text: `local TweenService = game:GetService("TweenService")
+local part = script.Parent
+
+local startPosition = part.Position
+local endPosition = startPosition + Vector3.new(20, 0, 0)
+
+local info = TweenInfo.new(3, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1, true)
+local tween = TweenService:Create(part, info, {Position = endPosition})
+tween:Play()`
+    },
+    explain: "TweenInfo задає тривалість (3 секунди), стиль руху, кількість повторів (-1 означає безкінечно) і те, що рух повертається назад (true). Create створює анімацію, Play її запускає.",
+    game: { title: "Міст", text: "Зроби 3 платформи, які їдуть у різні боки. Гравець має перетнути міст, ставши на рухомі блоки в правильний момент." },
+    check: "Платформа плавно їде на 20 блоків уперед і назад."
+  },
+  {
+    n: 8, title: "Платформи, що падають",
+    goal: "Змінювати властивості деталі після дотику: Anchored, BrickColor і Material.",
+    sees: "Після дотику платформа стає неоновою червоною і падає вниз.",
+    steps: [
+      "Створи Part, назви його Falling і увімкни Anchored.",
+      "Всередині Falling створи Script і встав код нижче.",
+      "Натисни Play і стань на платформу.",
+      "Зміни Enum.Material.Neon на Enum.Material.Glass і порівняй."
+    ],
+    code: {
+      where: "Falling → Script (всередині деталі)",
+      text: `local part = script.Parent
+
+part.Touched:Connect(function(hit)
+    if hit.Parent and hit.Parent:FindFirstChild("Humanoid") then
+        part.Anchored = false
+        part.BrickColor = BrickColor.new("Really red")
+        part.Material = Enum.Material.Neon
+    end
+end)`
+    },
+    explain: "Anchored = false вмикає фізику, і деталь починає падати. BrickColor.new задає готовий колір Roblox. Enum.Material.Neon — матеріал, який світиться.",
+    game: { title: "Падаючий парк", text: "Зроби 5 падаючих платформ. Гравець має проскочити їх до того, як вони впадуть." },
+    check: "Після дотику платформа змінює колір і падає вниз."
+  },
+  {
+    n: 9, title: "Пружинна платформа",
+    goal: "Задати швидкість персонажу з коду, щоб підкинути його вгору.",
+    sees: "Персонаж підстрибує вгору після дотику до пружини.",
+    steps: [
+      "Створи Part, назви його Spring і зроби зеленим.",
+      "Всередині Spring створи Script і встав код нижче.",
+      "Натисни Play і стань на пружину.",
+      "Зміни 80 на 120 у Vector3.new і порівняй висоту."
+    ],
+    code: {
+      where: "Spring → Script (всередині деталі)",
+      text: `local part = script.Parent
+local POWER = 80
+
+part.Touched:Connect(function(hit)
+    local character = hit.Parent
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+    if root then
+        root.AssemblyLinearVelocity = Vector3.new(0, POWER, 0)
+    end
+end)`
+    },
+    explain: "HumanoidRootPart — головна деталь персонажа. AssemblyLinearVelocity задає швидкість у напрямку, тобто по осі Y вгору. POWER — змінна, яку зручно міняти в одному місці.",
+    game: { title: "Підйом на вершину", text: "Зроби стовп із пружин і платформ. Гравець має дістатися до найвищої платформи, стрибаючи з пружин." },
+    check: "Персонаж підлітає вгору після дотику до пружини."
+  },
+  {
+    n: 10, title: "Платформа після натискання",
+    goal: "Реагувати на клік миші через ClickDetector і змінювати видимість деталі.",
+    sees: "Після натискання з'являється платформа, по якій можна стрибнути.",
+    steps: [
+      "Створи Part, назви його ClickBlock і зроби блакитним.",
+      "Всередині ClickBlock додай ClickDetector (натисни + → ClickDetector).",
+      "Всередині ClickBlock створи Script і встав код нижче.",
+      "Натисни Play, пройди повз платформу і клікни по ній."
+    ],
+    code: {
+      where: "ClickBlock → Script (всередині деталі)",
+      text: `local part = script.Parent
+local clickDetector = part:WaitForChild("ClickDetector")
+
+part.Transparency = 1
+part.CanCollide = false
+
+clickDetector.MouseClick:Connect(function()
+    part.Transparency = 0
+    part.CanCollide = true
+end)`
+    },
+    explain: "MouseClick — подія кліку по ClickDetector. Спочатку деталь невидима і не заважає, після кліку вона стає видимою і твердою. WaitForChild чекає, поки ClickDetector з'явиться.",
+    game: { title: "Три ключі", text: "Розстав 3 кнопки-ключі на карті. Після кожного кліку з'являється сходинка. Всі три потрібні, щоб піднятися до енергокристала." },
+    check: "Після кліку платформа з'являється, і по ній можна стрибнути."
+  },
+  {
+    n: 11, title: "Енергокристал",
+    goal: "Визначити дотик гравця до кристала, вивести повідомлення і не зараховувати перемогу двічі.",
+    sees: "Після дотику до кристала з'являється повідомлення, а кристал стає напівпрозорим.",
+    steps: [
+      "Створи Part, назви його Energy і зроби фіолетовим.",
+      "Всередині Energy створи Script і встав код нижче.",
+      "Натисни Play і торкнися кристала.",
+      "Перевір вікно Output і спробуй торкнутися кристала ще раз."
+    ],
+    code: {
+      where: "Energy → Script (всередині деталі)",
+      text: `local crystal = script.Parent
+local active = true
+
+crystal.Touched:Connect(function(hit)
+    local humanoid = hit.Parent and hit.Parent:FindFirstChild("Humanoid")
+    if humanoid and active then
+        active = false
+        print("Вітаємо! Ти знайшов енергокристал!")
+        crystal.Transparency = 0.5
+    end
+end)`
+    },
+    explain: "active не дає засчитати перемогу двічі. Перевірка hit.Parent потрібна, бо деталь може не мати батьківського об'єкта.",
+    game: { title: "Полювання на кристал", text: "Гравці шукають енергокристал на карті. Перший, хто торкнувся, отримує повідомлення про перемогу." },
+    check: "Повідомлення з'являється один раз, навіть при повторному дотику."
+  },
+  {
+    n: 12, title: "Лідерборд перемог",
+    goal: "Створити для кожного гравця лічильник перемог, який видно у списку гравців.",
+    sees: "У списку гравців з'являється колонка «Перемоги», яка росте після дотику до енергокристала.",
+    steps: [
+      "У ServerScriptService створи Script і встав код лідерборду.",
+      "Заміни скрипт енергокристала з уроку 11 на код з другого блоку.",
+      "Натисни Play, торкнися кристала і відкрий список гравців (клавіша Tab).",
+      "Перевір, що лічильник зріс на 1."
+    ],
+    code: {
+      where: "ServerScriptService → Script (лідерборд)",
+      text: `local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    local stats = Instance.new("Folder")
+    stats.Name = "leaderstats"
+    stats.Parent = player
+
+    local wins = Instance.new("IntValue")
+    wins.Name = "Перемоги"
+    wins.Value = 0
+    wins.Parent = stats
+end)`
+    },
+    code2: {
+      where: "Energy → Script (оновлений, замість коду з уроку 11)",
+      text: `local Players = game:GetService("Players")
+local crystal = script.Parent
+local active = true
+
+crystal.Touched:Connect(function(hit)
+    local player = Players:GetPlayerFromCharacter(hit.Parent)
+    if player and active then
+        active = false
+        local wins = player.leaderstats.Перемоги
+        wins.Value = wins.Value + 1
+        print("Вітаємо! Ти знайшов енергокристал!")
+        crystal.Transparency = 0.5
+    end
+end)`
+    },
+    explain: "Players:GetPlayerFromCharacter знаходить гравця за його персонажем. Папка leaderstats з'являється у списку гравців автоматично.",
+    game: { title: "Таблиця перемог", text: "Клас грає по черзі. Після кожного раунду учні дивляться, у кого більше перемог у списку гравців." },
+    check: "Лічильник «Перемоги» збільшується на 1 після кожного дотику."
+  },
+  {
+    n: 13, title: "Чекпоінти",
+    goal: "Запам'ятовувати, де гравець пройшов контрольну точку, щоб він відроджувався там після падіння.",
+    sees: "Після падіння персонаж з'являється не на старті, а на останньому чекпоінті.",
+    steps: [
+      "Встав SpawnLocation (вкладка Model → Spawn) і розміть його як чекпоінт на шляху.",
+      "Всередині SpawnLocation створи Script і встав код нижче.",
+      "Натисни Play, пройди до чекпоінта, потім впади з платформи.",
+      "Додай ще один чекпоінт і перевір, що відродження змінюється."
+    ],
+    code: {
+      where: "SpawnLocation → Script (всередині деталі)",
+      text: `local checkpoint = script.Parent
+local Players = game:GetService("Players")
+
+checkpoint.Touched:Connect(function(hit)
+    local player = Players:GetPlayerFromCharacter(hit.Parent)
+    if player then
+        player.RespawnLocation = checkpoint
+    end
+end)`
+    },
+    explain: "RespawnLocation — місце, де гравець з'явиться після загибелі. Ми записуємо туди останній чекпоінт, який гравець торкнувся.",
+    game: { title: "Зірка-чекпоінт", text: "Розстав 3 чекпоінти на шляху. Однокласник має пройти шлях, не повертаючись на старт після кожного падіння." },
+    check: "Після падіння персонаж з'являється на останньому чекпоінті."
+  },
+  {
+    n: 14, title: "Збираємо шлях до енергокристала",
+    goal: "Поєднати механіки з уроків 4–13 в один шлях від старту до енергокристала.",
+    sees: "Повна карта: старт, обертові платформи, лава, зникаючі й рухомі платформи, пружина, кнопки, чекпоінти і фінальний енергокристал.",
+    steps: [
+      "Напиши план шляху на одну сторінку: старт, порядок механік, місце енергокристала.",
+      "Розстав механіки так, щоб складність зростала від старту до фінішу.",
+      "Постав 2–3 чекпоінти з уроку 13 між складними ділянками.",
+      "Постав енергокристал з уроку 11 і лідерборд з уроку 12 у фінальній зоні.",
+      "Пройди шлях сам від початку до кінця і запиши, що було складно."
+    ],
+    game: { title: "Перший шлях", text: "Однокласник проходить шлях від старту до енергокристала і оцінює складність від 1 до 5. Найбільш складна ділянка потребує ще одного чекпоінта." },
+    check: "Шлях можна пройти від старту до енергокристала без помилок у вікні Output."
+  },
+  {
+    n: 15, title: "Подвійний стрибок",
+    goal: "Розділити код на клієнтський (LocalScript) і зрозуміти стани Humanoid.",
+    sees: "Персонаж може стрибнути вдруге прямо в повітрі.",
+    source: { label: "Схема завдання: ua.excklusiveit.com", href: "https://ua.excklusiveit.com/podviinyi-strybok-roblox-skrypt/" },
+    steps: [
+      "Знайди StarterPlayer → StarterCharacterScripts.",
+      "Створи LocalScript і назви його DoubleJump.",
+      "Встав код нижче.",
+      "Натисни Play і стрибни двічі пробілом.",
+      "Зміни MAX_EXTRA_JUMPS на 2 і отримай потрійний стрибок."
+    ],
+    code: {
+      where: "StarterPlayer → StarterCharacterScripts → LocalScript",
+      text: `local UserInputService = game:GetService("UserInputService")
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local MAX_EXTRA_JUMPS = 1
+local jumpsLeft = MAX_EXTRA_JUMPS
+
+humanoid.StateChanged:Connect(function(oldState, newState)
+    if newState == Enum.HumanoidStateType.Landed then
+        jumpsLeft = MAX_EXTRA_JUMPS
+    end
+end)
+
+UserInputService.JumpRequest:Connect(function()
+    if humanoid:GetState() == Enum.HumanoidStateType.Freefall and jumpsLeft > 0 then
+        jumpsLeft = jumpsLeft - 1
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+end)`
+    },
+    explain: "LocalScript виконується на пристрої гравця, тому керування стрибком відгукується миттєво. StateChanged стежить за станом персонажа. Стан Landed означає приземлення, і тоді лічильник стрибків відновлюється.",
+    game: { title: "Паркур", text: "Пройди доріжку з 6 платформ, де на деяких треба стрибнути двічі, щоб дістатися до фінішу." },
+    check: "Другий стрибок працює у повітрі, а після приземлення знову доступний."
+  },
+  {
+    n: 16, title: "Текст на екрані",
+    goal: "Створити ScreenGui з TextLabel і показувати в ньому значення з лідерборду.",
+    sees: "У верхній частині екрана написано кількість перемог, і вона оновлюється сама.",
+    steps: [
+      "У StarterGui натисни + → ScreenGui.",
+      "Всередині ScreenGui додай TextLabel і назви його Label.",
+      "Всередині ScreenGui створи LocalScript і встав код нижче.",
+      "Натисни Play, торкнися енергокристала і подивись на текст."
+    ],
+    code: {
+      where: "StarterGui → ScreenGui → LocalScript",
+      text: `local label = script.Parent:WaitForChild("Label")
+local player = game.Players.LocalPlayer
+local wins = player:WaitForChild("leaderstats"):WaitForChild("Перемоги")
+
+local function update()
+    label.Text = "Перемоги: " .. wins.Value
+end
+
+wins.Changed:Connect(update)
+update()`
+    },
+    explain: "LocalScript бачить лише свій екран. Changed — подія, яка спрацьовує, коли значення змінилося. Ми викликаємо update один раз на старті, щоб текст одразу показав поточне значення.",
+    game: { title: "Табло на екрані", text: "Учні змагаються, хто першим набере 3 перемоги. Текст на екрані показує прогрес кожного." },
+    check: "Текст на екрані змінюється після кожної перемоги."
+  },
+  {
+    n: 17, title: "Кнопка, що відкриває двері",
+    goal: "Передати дію від гравця на сервер через RemoteEvent, щоб змінити світ для всіх.",
+    sees: "Натискання кнопки відкриває двері, які бачать усі гравці на сервері.",
+    steps: [
+      "У ReplicatedStorage натисни + → RemoteEvent і назви його OpenDoor.",
+      "У Workspace створи Part, назви його Door, увімкни Anchored, розмір 6 × 8 × 1.",
+      "У ServerScriptService створи Script і встав серверний код.",
+      "У ScreenGui з уроку 16 створи TextButton і LocalScript з клієнтським кодом."
+    ],
+    code: {
+      where: "ServerScriptService → Script (сервер)",
+      text: `local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local openEvent = ReplicatedStorage:WaitForChild("OpenDoor")
+local door = workspace:WaitForChild("Door")
+
+openEvent.OnServerEvent:Connect(function(player)
+    door.CanCollide = false
+    door.Transparency = 0.8
+end)`
+    },
+    code2: {
+      where: "ScreenGui → LocalScript (клієнт)",
+      text: `local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local openEvent = ReplicatedStorage:WaitForChild("OpenDoor")
+local button = script.Parent:WaitForChild("TextButton")
+
+button.MouseButton1Click:Connect(function()
+    openEvent:FireServer()
+end)`
+    },
+    explain: "Клієнт не може змінити Door для всіх гравців, тому він надсилає запит FireServer, а сервер його виконує. OnServerEvent отримує гравця, який надіслав запит.",
+    game: { title: "Двері з ключем", text: "Зроби три кнопки на різних місцях. Двері відкриваються, коли гравець натискає всі три." },
+    check: "Після натискання кнопки двері стають прозорими, і персонаж проходить крізь них."
+  },
+  {
+    n: 18, title: "Монети",
+    goal: "Збирати монети, додавати їх до лічильника гравця і знищувати деталь після збору.",
+    sees: "Монета зникає після збору, а лічильник «Монети» у списку гравців росте.",
+    steps: [
+      "Створи Part, назви його Coin, зроби жовтим і в Properties вибери Shape: Ball.",
+      "У коді лідерборду з уроку 12 додай ще один IntValue з назвою Монети.",
+      "Всередині Coin створи Script і встав код нижче.",
+      "Натисни Play, збери монету і перевір список гравців."
+    ],
+    code: {
+      where: "Coin → Script (всередині деталі)",
+      text: `local Players = game:GetService("Players")
+local coin = script.Parent
+
+coin.Touched:Connect(function(hit)
+    local player = Players:GetPlayerFromCharacter(hit.Parent)
+    if player then
+        local coins = player.leaderstats.Монети
+        coins.Value = coins.Value + 1
+        coin:Destroy()
+    end
+end)`
+    },
+    explain: "Destroy видаляє деталь зі світу, тож монету не можна зібрати двічі. Значення Монети зберігається в leaderstats, тому його бачить сам гравець і всі в списку.",
+    game: { title: "60 секунд", text: "Збери якомога більше монет за хвилину. Лічильник у списку гравців показує результат кожного учня." },
+    check: "Після збору монети значення «Монети» збільшується на 1, а монета зникає."
+  },
+  {
+    n: 19, title: "Функції і цикли",
+    goal: "Написати функцію і повторити дію циклом for, щоб створювати багато однакових платформ.",
+    sees: "Ряд із 10 платформ, який створює код одним викликом.",
+    steps: [
+      "У ServerScriptService створи Script і встав код нижче.",
+      "Натисни Play і подивись, як з'являється ряд платформ.",
+      "Зміни виклик makeRow(10) на makeRow(20).",
+      "Зміни відстань між платформами (число 6) і порівняй."
+    ],
+    code: {
+      where: "ServerScriptService → Script",
+      text: `local function makeRow(count)
+    for i = 1, count do
+        local block = Instance.new("Part")
+        block.Size = Vector3.new(4, 1, 4)
+        block.Position = Vector3.new(i * 6, 10, 0)
+        block.Anchored = true
+        block.Parent = workspace
+    end
+end
+
+makeRow(10)`
+    },
+    explain: "function — іменована дія, яку можна викликати скільки завгодно разів. for i = 1, count do — повтор count разів, а i на кожному кроці дорівнює 1, 2, 3 і далі. Vector3 — три числа: ширина, висота, глибина або координати.",
+    game: { title: "Доріжка-генератор", text: "Учні пишуть функцію, яка створює доріжку довжиною, яку вибере гравець. Найдовша доріжка, яка не падає, перемагає." },
+    check: "Після Play з'являється ряд з 10 платформ."
+  },
+  {
+    n: 20, title: "Таймер проходження",
+    goal: "Показувати на екрані, скільки секунд гравець проходить карту.",
+    sees: "На екрані з'являється таймер, який рахує секунди від початку гри.",
+    steps: [
+      "У StarterGui → ScreenGui додай TextLabel і назви його Timer.",
+      "Всередині ScreenGui створи LocalScript і встав код нижче.",
+      "Натисни Play і спостерігай за таймером.",
+      "Зміни task.wait(1) на task.wait(0.5) і порівняй, що відбувається."
+    ],
+    code: {
+      where: "StarterGui → ScreenGui → LocalScript",
+      text: `local label = script.Parent:WaitForChild("Timer")
+local startTime = os.clock()
+
+while true do
+    local seconds = math.floor(os.clock() - startTime)
+    label.Text = "Час: " .. seconds .. " с"
+    task.wait(1)
+end`
+    },
+    explain: "os.clock() повертає кількість секунд від запуску гри. Різниця між поточним і початковим часом — скільки минуло. math.floor відкидає дробову частину.",
+    game: { title: "Гонка з годинником", text: "Учні проходять ту саму карту по черзі. Виграє той, хто має найменший час, якщо всі пройшли до кінця." },
+    check: "Таймер на екрані рахує секунди і не зупиняється."
+  },
+  {
+    n: 21, title: "Звуки і ефекти",
+    goal: "Відтворювати звук у момент події і зрозуміти, як звук прив'язаний до деталі.",
+    sees: "Під час збору енергокристала чути звук перемоги.",
+    steps: [
+      "Всередині Energy з уроку 11 додай Sound (натисни + → Sound).",
+      "У Toolbox обери звук перемоги і встав його SoundId у Properties Sound.",
+      "Заміни код Energy на код нижче.",
+      "Натисни Play і торкнися кристала."
+    ],
+    code: {
+      where: "Energy → Script (всередині деталі)",
+      text: `local crystal = script.Parent
+local sound = crystal:WaitForChild("Sound")
+local active = true
+
+crystal.Touched:Connect(function(hit)
+    if active then
+        active = false
+        sound:Play()
+    end
+end)`
+    },
+    explain: "Sound — об'єкт звуку, який живе всередині деталі, тому звучить з її місця. Play запускає відтворення в момент події. WaitForChild чекає, поки звук з'явиться.",
+    game: { title: "Мелодія перемоги", text: "Кожен учень обирає свій звук перемоги для енергокристала. Клас голосує за найкращий." },
+    check: "Під час дотику до кристала грає звук."
+  },
+  {
+    n: 22, title: "Два рівні",
+    goal: "Переносити гравця на інший рівень після проходження першого, використовуючи PivotTo.",
+    sees: "Після енергокристала першого рівня персонаж телепортується на старт другого рівня.",
+    steps: [
+      "Створи Part, назви його Level2Spawn і постав його далеко від першого рівня.",
+      "Всередині Energy з уроку 11 створи Script з кодом нижче (або додай логіку до вже наявного скрипта).",
+      "Натисни Play, пройди перший рівень до енергокристала.",
+      "Перевір, що персонаж опинився на Level2Spawn."
+    ],
+    code: {
+      where: "Energy → Script (всередині деталі)",
+      text: `local Players = game:GetService("Players")
+local crystal = script.Parent
+local level2Spawn = workspace:WaitForChild("Level2Spawn")
+local active = true
+
+crystal.Touched:Connect(function(hit)
+    local character = hit.Parent
+    local player = Players:GetPlayerFromCharacter(character)
+    if player and active then
+        active = false
+        character:PivotTo(level2Spawn.CFrame + Vector3.new(0, 5, 0))
+    end
+end)`
+    },
+    explain: "PivotTo переміщує весь персонаж разом із частинами тіла. Level2Spawn.CFrame — позиція та поворот деталі, а + Vector3.new(0, 5, 0) піднімає персонажа над нею, щоб він не провалився.",
+    game: { title: "Другий рівень", text: "Учні роблять два рівні: легкий і складний. Гравець проходить перший, щоб відкрити другий." },
+    check: "Після енергокристала персонаж з'являється над Level2Spawn."
+  },
+  {
+    n: 23, title: "Фінальний проєкт: мінігра з двома рівнями",
+    goal: "Зібрати міні-гру з усіх тем: два рівні, рахунок, таймер, звук і кнопки.",
+    sees: "Готова гра з двома рівнями, лідербордом, таймером і звуками, яку можна пройти від старту до другого енергокристала.",
+    steps: [
+      "Напиши план на одну сторінку: ідея гри, механіки кожного рівня, умови перемоги.",
+      "Збери перший рівень з уроків 1–14, а другий — з уроків 15–22.",
+      "Додай таймер з уроку 20 і текст перемог з уроку 16.",
+      "Додай звук з уроку 21 до обох енергокристалів.",
+      "Пройди гру сам і з однокласником, запиши 2 зауваження й виправ їх."
+    ],
+    game: { title: "Чемпіонат", text: "Учні грають у гру один одного і записують найкращий час та перемоги. Переможець отримує титул «Архітектор»." },
+    check: "Гра проходиться від старту до другого енергокристала без помилок у вікні Output."
+  },
+  {
+    n: 24, title: "Публікація і презентація",
+    goal: "Опублікувати гру в Roblox і показати її класу за 2 хвилини.",
+    sees: "Гра доступна в Roblox, а учень має коротку презентацію, яку показав класу.",
+    steps: [
+      "Перевір гру: запусти її з однокласником і зафіксуй будь-яку помилку.",
+      "Збережи проєкт і обери File → Publish to Roblox.",
+      "Заповни назву гри та опис у 2–3 реченнях.",
+      "Підготуй 2-хвилинну презентацію: що зробив, яка найскладніша механіка, що б покращив.",
+      "Покажи гру класу і запиши одне питання від однокласника."
+    ],
+    game: { title: "День презентацій", text: "Клас проходить гри одне одного і дає зворотний зв'язок: що сподобалося, що було складно." },
+    check: "Гра опублікована, а учень пройшов презентацію без технічних збоїв."
+  }
+];
+
+const BASE_TITLE = document.title;
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = value;
+    else node.setAttribute(key, value);
+  }
+  children.flat().forEach(child => {
+    if (child == null) return;
+    node.append(child.nodeType ? child : document.createTextNode(child));
+  });
+  return node;
+}
+
+function codeBlock(where, text) {
+  const btn = el("button", { class: "copy", type: "button", text: "Скопіювати код" });
+  btn.addEventListener("click", () => {
+    navigator.clipboard.writeText(text)
+      .then(() => { btn.textContent = "Скопійовано"; })
+      .catch(() => { btn.textContent = "Скопіюйте вручну"; });
+  });
+  return el("div", { class: "codebox" },
+    el("p", { text: "Куди вставити: " + where }),
+    el("pre", { class: "code" }, el("code", { text })),
+    btn
+  );
+}
+
+function buildPlan() {
+  const grid = document.getElementById("planGrid");
+  MODULES.forEach(m => {
+    grid.append(el("h3", { class: "module", text: m.title }));
+    const row = el("div", { class: "grid" });
+    LESSONS.filter(l => l.n >= m.from && l.n <= m.to).forEach(l => {
+      row.append(el("a", { class: "week", href: "#lesson-" + l.n },
+        el("img", { src: "img/lesson-" + l.n + ".png", alt: "", loading: "lazy" }),
+        el("div", { class: "num", text: "Урок " + l.n }),
+        el("h3", { text: l.title })
+      ));
+    });
+    grid.append(row);
+  });
+}
+
+function buildLessons() {
+  const host = document.getElementById("lessons");
+  LESSONS.forEach(l => {
+    const module = MODULES.find(m => l.n >= m.from && l.n <= m.to);
+    const prev = LESSONS.find(x => x.n === l.n - 1);
+    const next = LESSONS.find(x => x.n === l.n + 1);
+
+    const steps = el("ol", { class: "steps" }, l.steps.map(s => el("li", {}, el("span", { text: s }))));
+    const card = (...kids) => el("div", { class: "card" }, ...kids);
+
+    const section = el("article", { class: "lesson", id: "lesson-" + l.n, hidden: "" },
+      el("div", { class: "lesson-wrap" },
+        el("nav", { class: "lesson-nav", "aria-label": "Навігація уроком" },
+          el("a", { class: "btn", href: "#plan", text: "До плану" }),
+          el("span", { class: "kicker", text: "Урок " + l.n + " з " + LESSONS.length })
+        ),
+        el("p", { class: "kicker", text: module.title }),
+        el("h2", { text: l.title }),
+        el("img", { class: "lesson-art", src: "img/lesson-" + l.n + ".png", alt: "" }),
+        card(el("h3", { text: "Мета" }), el("p", { text: l.goal })),
+        card(el("h3", { text: "Крок за кроком" }), steps,
+          l.code ? codeBlock(l.code.where, l.code.text) : null,
+          l.explain ? el("p", { text: l.explain }) : null,
+          l.code2 ? codeBlock(l.code2.where, l.code2.text) : null,
+          l.source ? el("p", {}, el("a", { href: l.source.href, target: "_blank", rel: "noopener" }, l.source.label)) : null
+        ),
+        el("div", { class: "card game" }, el("h3", { text: "Ігровий елемент: " + l.game.title }), el("p", { text: l.game.text })),
+        el("div", { class: "card check" }, el("h3", { text: "Перевірка" }), el("p", { text: l.check })),
+        el("div", { class: "pager" },
+          prev ? el("a", { class: "btn", href: "#lesson-" + prev.n, text: "Назад" }) : el("a", { class: "btn", href: "#plan", text: "До плану" }),
+          next ? el("a", { class: "btn btn-main", href: "#lesson-" + next.n, text: "Далі" }) : el("a", { class: "btn", href: "#plan", text: "До плану" })
+        )
+      )
+    );
+    host.append(section);
+  });
+}
+
+function route() {
+  const hash = location.hash.slice(1);
+  const isLesson = /^lesson-\d+$/.test(hash) && document.getElementById(hash);
+  const home = document.getElementById("main");
+  home.hidden = !!isLesson;
+  document.querySelectorAll(".lesson").forEach(s => { s.hidden = s.id !== hash || !isLesson; });
+  if (isLesson) {
+    const n = hash.split("-")[1];
+    document.title = "Урок " + n + ": " + LESSONS[n - 1].title + " · " + BASE_TITLE;
+    window.scrollTo(0, 0);
+  } else {
+    document.title = BASE_TITLE;
+    if (hash && hash !== "main") {
+      const target = document.getElementById(hash);
+      if (target) target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+}
+
+const panel = document.getElementById("panel");
+const menuBtn = document.getElementById("menuBtn");
+const closeBtn = document.getElementById("closeBtn");
+
+function openPanel() {
+  panel.hidden = false;
+  menuBtn.setAttribute("aria-expanded", "true");
+  closeBtn.focus();
+}
+function closePanel() {
+  panel.hidden = true;
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.focus();
+}
+
+menuBtn.addEventListener("click", openPanel);
+closeBtn.addEventListener("click", closePanel);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) closePanel(); });
+
+buildPlan();
+buildLessons();
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
