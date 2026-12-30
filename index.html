@@ -232,7 +232,7 @@ const MODULES = [
   { title: "Модуль 5 · Покращення: стрибки й інтерфейс", from: 19, to: 24 },
   { title: "Модуль 6 · Фінальний проєкт", from: 25, to: 30 },
   { title: "Тема · Персонажі й вороги", from: 31, to: 31 },
-  { title: "Тема · 3D-моделювання", from: 32, to: 32 }
+  { title: "Тема · 3D-моделювання", from: 32, to: 35 }
 ];
 const TOTAL_LESSONS = Math.max(...MODULES.map(m => m.to));
 // Посилання на продаж повного доступу на Всеосвіті
@@ -578,6 +578,332 @@ const LESSONS = [
       "text": "Обстав кімнату меблями з примітивів і сховай у ній один предмет. Однокласник має відчинити двері й знайти його за 30 секунд."
     },
     "check": "Крізь отвір дверей можна пройти, крізь вікна видно кімнату, а двері відчиняються й зачиняються клавішею E. Якщо в отворі щось заважає, вибери стіну і зміни CollisionFidelity на PreciseConvexDecomposition."
+  },
+  {
+    "n": 33,
+    "title": "Меблі для кімнати",
+    "goal": "Скласти меблі з примітивів, копіювати однакові деталі й групувати їх у моделі.",
+    "sees": "У кімнаті стоять ліжко, стіл і стілець, на який можна сісти. Лампа вмикається клавішею E.",
+    "steps": [
+      "Відкрий проєкт із будинком з уроку 32. Якщо його немає, постав лише підлогу: Size 24, 1, 20, Position 0, 0.5, -50.",
+      "Щоб бачити кімнату, сховай дах: вибери обидві половини й постав Transparency 1. Наприкінці поверни 0.",
+      "Побудуй ліжко за таблицею нижче, для кожної деталі увімкни Anchored. Виділи чотири деталі, натисни Ctrl + G і назви модель Bed.",
+      "Зроби стільницю й одну ніжку. Ніжку скопіюй тричі (Ctrl + D) і зміни копіям Position.",
+      "Згрупуй стіл (Ctrl + G) і назви модель Table.",
+      "Для стільця сидіння зроби не з Part, а з об'єкта Seat: у Workspace натисни + → Seat. Персонаж сяде на нього сам.",
+      "Побудуй лампу. Кулю назви Lamp.",
+      "Обери Color і Material: Wood для столу, Fabric для матраца й подушки.",
+      "Всередині Lamp створи Script (+ → Script), зітри все в ньому і встав код нижче.",
+      "Натисни Play: сядь на стілець, а біля лампи натисни E.",
+      "Зміни COLOR, BRIGHTNESS і RANGE. Щоб світло було краще видно, вибери Lighting і постав ClockTime 0."
+    ],
+    "table": {
+      "head": [
+        "Деталь",
+        "Форма",
+        "Size",
+        "Position"
+      ],
+      "rows": [
+        [
+          "Ліжко, основа",
+          "Block",
+          "5, 1, 9",
+          "-8, 1.5, -54"
+        ],
+        [
+          "Матрац",
+          "Block",
+          "4.6, 0.8, 8.6",
+          "-8, 2.4, -54"
+        ],
+        [
+          "Подушка",
+          "Block",
+          "3, 0.5, 1.6",
+          "-8, 3.05, -57.3"
+        ],
+        [
+          "Спинка ліжка",
+          "Block",
+          "5, 4, 0.5",
+          "-8, 3, -58.75"
+        ],
+        [
+          "Стільниця",
+          "Block",
+          "6, 0.4, 4",
+          "6, 4, -54"
+        ],
+        [
+          "Ніжка 1",
+          "Block",
+          "0.4, 2.8, 0.4",
+          "3.4, 2.4, -55.6"
+        ],
+        [
+          "Ніжка 2",
+          "Block",
+          "0.4, 2.8, 0.4",
+          "8.6, 2.4, -55.6"
+        ],
+        [
+          "Ніжка 3",
+          "Block",
+          "0.4, 2.8, 0.4",
+          "3.4, 2.4, -52.4"
+        ],
+        [
+          "Ніжка 4",
+          "Block",
+          "0.4, 2.8, 0.4",
+          "8.6, 2.4, -52.4"
+        ],
+        [
+          "Сидіння",
+          "Seat",
+          "2.4, 0.4, 2.4",
+          "6, 2.6, -50.4"
+        ],
+        [
+          "Ніжка стільця",
+          "Block",
+          "1, 1.4, 1",
+          "6, 1.7, -50.4"
+        ],
+        [
+          "Спинка стільця",
+          "Block",
+          "2.4, 2.6, 0.3",
+          "6, 4.1, -49.35"
+        ],
+        [
+          "Лампа, підставка",
+          "Block",
+          "1, 0.2, 1",
+          "8, 4.3, -55"
+        ],
+        [
+          "Лампа, стійка",
+          "Block",
+          "0.2, 1.6, 0.2",
+          "8, 5.2, -55"
+        ],
+        [
+          "Lamp (плафон)",
+          "Sphere",
+          "1.4, 1.4, 1.4",
+          "8, 6.4, -55"
+        ]
+      ]
+    },
+    "code": {
+      "where": "Lamp → Script (всередині плафона)",
+      "text": "-- ЛАМПА, ЩО ВМИКАЄТЬСЯ КЛАВІШЕЮ E\n-- Куди: звичайний Script усередині парта Lamp\n\n-- НАЛАШТУВАННЯ: змінюй і дивись, що буде\nlocal COLOR = Color3.fromRGB(255, 214, 140)  -- колір світла\nlocal BRIGHTNESS = 2                         -- яскравість\nlocal RANGE = 20                             -- як далеко світить\n\nlocal lamp = script.Parent\n\n-- 1. СВІТЛО: на початку вимкнене\nlocal light = Instance.new(\"PointLight\")\nlight.Color = COLOR\nlight.Brightness = BRIGHTNESS\nlight.Range = RANGE\nlight.Enabled = false\nlight.Parent = lamp\n\n-- 2. ПІДКАЗКА «E» біля лампи\nlocal prompt = Instance.new(\"ProximityPrompt\")\nprompt.ObjectText = \"Лампа\"\nprompt.ActionText = \"Увімкнути\"\nprompt.KeyboardKeyCode = Enum.KeyCode.E\nprompt.MaxActivationDistance = 8\nprompt.RequiresLineOfSight = false\nprompt.Parent = lamp\n\n-- 3. НАТИСНУЛИ E: вмикаємо або вимикаємо\nprompt.Triggered:Connect(function()\n    light.Enabled = not light.Enabled\n    if light.Enabled then\n        lamp.Material = Enum.Material.Neon\n        lamp.Color = COLOR\n        prompt.ActionText = \"Вимкнути\"\n    else\n        lamp.Material = Enum.Material.SmoothPlastic\n        lamp.Color = Color3.fromRGB(230, 230, 230)\n        prompt.ActionText = \"Увімкнути\"\n    end\nend)"
+    },
+    "explain": "Однакові деталі не малюють щоразу заново: їх копіюють, а змінюють лише Position. Група (Model) збирає деталі разом, тож меблі рухаються як один предмет. У скрипті PointLight світить на всі боки, а not перемикає його: увімкнене стає вимкненим і навпаки. Матеріал Neon робить плафон яскравим.",
+    "game": {
+      "title": "Дизайнер за 10 хвилин",
+      "text": "Придумай і побудуй ще один предмет для кімнати не більше ніж із 6 деталей: шафу, телевізор чи акваріум. Клас вгадує, що це."
+    },
+    "check": "Меблі не провалюються і не висять у повітрі, кожна група рухається цілою, персонаж сідає на стілець, а лампа вмикається й вимикається."
+  },
+  {
+    "n": 34,
+    "title": "Вітряк, що крутиться",
+    "goal": "Змоделювати вітряк і зрозуміти, що таке вісь обертання.",
+    "sees": "На зеленому полі стоїть вітряк, його чотири лопаті плавно крутяться.",
+    "steps": [
+      "Відкрий свій проєкт із будинком або створи новий із шаблоном Baseplate. Вітряк стане праворуч від будинку.",
+      "Побудуй вежу, верхівку й дверцята за таблицею нижче. Для кожної деталі увімкни Anchored.",
+      "Зроби дах із двох Wedge, як у будинку. Другому задай Orientation 0, 180, 0.",
+      "Постав центр лопатей і назви деталь Hub.",
+      "Зроби лопать 1 і скопіюй її (Ctrl + D) для лопаті 2. Для лопатей 3 і 4 поміняй місцями перше й друге число в Size.",
+      "У вікні Explorer перетягни всі чотири лопаті всередину Hub.",
+      "Обери Color і Material: Brick для вежі, Wood для лопатей.",
+      "Всередині Hub створи Script (+ → Script), зітри все в ньому і встав код нижче.",
+      "Натисни Play і подивися на вітряк.",
+      "Зміни SPEED на 180, а потім на -60. Що змінилося?",
+      "Дослід: в останньому рядку скрипта перенеси math.rad(angle) на перше місце: CFrame.Angles(math.rad(angle), 0, 0). Подивися, навколо якої осі тепер крутяться лопаті, і поверни як було."
+    ],
+    "table": {
+      "head": [
+        "Деталь",
+        "Форма",
+        "Size",
+        "Position"
+      ],
+      "rows": [
+        [
+          "Вежа",
+          "Block",
+          "8, 18, 8",
+          "40, 9, -50"
+        ],
+        [
+          "Верхівка",
+          "Block",
+          "9, 4, 9",
+          "40, 20, -50"
+        ],
+        [
+          "Дах, задня половина",
+          "Wedge",
+          "11, 4, 5",
+          "40, 24, -52.5"
+        ],
+        [
+          "Дах, передня половина",
+          "Wedge",
+          "11, 4, 5",
+          "40, 24, -47.5"
+        ],
+        [
+          "Дверцята",
+          "Block",
+          "3, 6, 0.4",
+          "40, 3, -45.9"
+        ],
+        [
+          "Hub (центр)",
+          "Block",
+          "1.6, 1.6, 1.6",
+          "40, 20, -44.7"
+        ],
+        [
+          "Лопать 1",
+          "Block",
+          "1.6, 9, 0.3",
+          "40, 25.3, -44.2"
+        ],
+        [
+          "Лопать 2",
+          "Block",
+          "1.6, 9, 0.3",
+          "40, 14.7, -44.2"
+        ],
+        [
+          "Лопать 3",
+          "Block",
+          "9, 1.6, 0.3",
+          "45.3, 20, -44.2"
+        ],
+        [
+          "Лопать 4",
+          "Block",
+          "9, 1.6, 0.3",
+          "34.7, 20, -44.2"
+        ]
+      ]
+    },
+    "code": {
+      "where": "Hub → Script (всередині центру лопатей)",
+      "text": "-- ВІТРЯК, ЩО КРУТИТЬСЯ\n-- Куди: звичайний Script усередині парта Hub (центр лопатей)\n\nlocal RunService = game:GetService(\"RunService\")\n\n-- НАЛАШТУВАННЯ: змінюй і дивись, що буде\nlocal SPEED = 60  -- градусів за секунду (360 — це повний оберт)\n\nlocal hub = script.Parent\n\n-- 1. ЛОПАТІ: приклеюємо до центру все, що лежить усередині Hub\nfor _, part in hub:GetChildren() do\n    if part:IsA(\"BasePart\") then\n        local weld = Instance.new(\"WeldConstraint\")\n        weld.Part0 = hub\n        weld.Part1 = part\n        weld.Parent = hub\n        part.Anchored = false\n        part.CanCollide = false\n    end\nend\n\n-- 2. ВІСЬ: запам'ятовуємо початкове положення центру\nlocal start = hub.CFrame\nlocal angle = 0\n\n-- 3. ОБЕРТАННЯ: у кожному кадрі додаємо трохи градусів\nRunService.Heartbeat:Connect(function(deltaTime)\n    angle = (angle + SPEED * deltaTime) % 360\n    hub.CFrame = start * CFrame.Angles(0, 0, math.rad(angle))\nend)"
+    },
+    "explain": "Обертається лише Hub, а лопаті приклеєні до нього через WeldConstraint і рухаються разом із ним. CFrame.Angles має три числа: повороти навколо осей X, Y і Z. Вітряк крутиться навколо Z, бо ця вісь дивиться вперед. Heartbeat спрацьовує в кожному кадрі, а deltaTime — це час, що минув від попереднього. Тому вітряк крутиться однаково швидко на всіх комп'ютерах.",
+    "game": {
+      "title": "Скільки обертів?",
+      "text": "Загадай своє число SPEED і запусти гру. Сусід засікає час одного оберту й вираховує SPEED: 360 поділити на секунди."
+    },
+    "check": "Лопаті крутяться разом із центром, не відпадають і не зачіпають вежу. За SPEED = 60 один оберт триває 6 секунд."
+  },
+  {
+    "n": 35,
+    "title": "Ліфт",
+    "goal": "Побудувати двоповерхову конструкцію і платформу, що рухається між двома положеннями.",
+    "sees": "Гравець стає на платформу, натискає E і їде на другий поверх. За кілька секунд ліфт повертається.",
+    "steps": [
+      "Відкрий свій проєкт із будинком або створи новий із шаблоном Baseplate. Ліфт стане ліворуч від будинку.",
+      "Побудуй платформу за таблицею нижче, увімкни Anchored і назви її Lift.",
+      "Зроби одну колону, скопіюй її тричі (Ctrl + D) і зміни копіям Position.",
+      "Постав зверху другий поверх і бортик, щоб ніхто не впав.",
+      "Додай дві напрямні й балку. Для всіх деталей увімкни Anchored.",
+      "Обери Color і Material: Metal для напрямних, Concrete для колон, DiamondPlate для платформи.",
+      "Всередині Lift створи Script (+ → Script), зітри все в ньому і встав код нижче.",
+      "Натисни Play, стань на платформу і натисни E.",
+      "Зміни SPEED і WAIT_TIME. За якої швидкості їхати ще зручно?",
+      "Завдання: добудуй третій поверх на 16 вище і зміни HEIGHT так, щоб ліфт доїхав до нього. Напрямні теж доведеться подовжити."
+    ],
+    "table": {
+      "head": [
+        "Деталь",
+        "Форма",
+        "Size",
+        "Position"
+      ],
+      "rows": [
+        [
+          "Lift (платформа)",
+          "Block",
+          "8, 1, 8",
+          "-40, 0.5, -50"
+        ],
+        [
+          "Колона 1",
+          "Block",
+          "1, 16, 1",
+          "-45.5, 8, -54.7"
+        ],
+        [
+          "Колона 2",
+          "Block",
+          "1, 16, 1",
+          "-34.5, 8, -54.7"
+        ],
+        [
+          "Колона 3",
+          "Block",
+          "1, 16, 1",
+          "-45.5, 8, -63.7"
+        ],
+        [
+          "Колона 4",
+          "Block",
+          "1, 16, 1",
+          "-34.5, 8, -63.7"
+        ],
+        [
+          "Другий поверх",
+          "Block",
+          "12, 1, 10",
+          "-40, 16.5, -59.2"
+        ],
+        [
+          "Бортик",
+          "Block",
+          "12, 3, 0.5",
+          "-40, 18.5, -63.95"
+        ],
+        [
+          "Напрямна 1",
+          "Block",
+          "0.6, 22, 0.6",
+          "-44.5, 11, -50"
+        ],
+        [
+          "Напрямна 2",
+          "Block",
+          "0.6, 22, 0.6",
+          "-35.5, 11, -50"
+        ],
+        [
+          "Балка",
+          "Block",
+          "9.6, 0.6, 0.6",
+          "-40, 22.3, -50"
+        ]
+      ]
+    },
+    "code": {
+      "where": "Lift → Script (всередині платформи)",
+      "text": "-- ЛІФТ НА ДРУГИЙ ПОВЕРХ\n-- Куди: звичайний Script усередині парта Lift\n\n-- НАЛАШТУВАННЯ: змінюй і дивись, що буде\nlocal HEIGHT = 16    -- на яку висоту піднімається\nlocal SPEED = 8      -- швидкість\nlocal WAIT_TIME = 5  -- скільки секунд чекає нагорі\n\nlocal lift = script.Parent\nlocal bottomPosition = lift.Position\nlocal topPosition = bottomPosition + Vector3.new(0, HEIGHT, 0)\n\n-- 1. ДВИГУН: тягне платформу до потрібної точки\nlocal attachment = Instance.new(\"Attachment\")\nattachment.Parent = lift\n\nlocal engine = Instance.new(\"AlignPosition\")\nengine.Mode = Enum.PositionAlignmentMode.OneAttachment\nengine.Attachment0 = attachment\nengine.Position = bottomPosition\nengine.MaxForce = math.huge\nengine.MaxVelocity = SPEED\nengine.Responsiveness = 100\nengine.Parent = lift\n\n-- 2. РІВНОВАГА: не дає платформі перехилитися\nlocal balance = Instance.new(\"AlignOrientation\")\nbalance.Mode = Enum.OrientationAlignmentMode.OneAttachment\nbalance.Attachment0 = attachment\nbalance.CFrame = lift.CFrame.Rotation\nbalance.MaxTorque = math.huge\nbalance.Responsiveness = 100\nbalance.Parent = lift\n\n-- Відпускаємо платформу: тепер її тримає двигун\nlift.Anchored = false\nlift:SetNetworkOwner(nil)\n\n-- 3. ПІДКАЗКА «E» на платформі\nlocal prompt = Instance.new(\"ProximityPrompt\")\nprompt.ObjectText = \"Ліфт\"\nprompt.ActionText = \"Поїхали\"\nprompt.KeyboardKeyCode = Enum.KeyCode.E\nprompt.MaxActivationDistance = 10\nprompt.RequiresLineOfSight = false\nprompt.Parent = lift\n\n-- 4. ПОЇЗДКА: вгору, чекаємо, вниз\nlocal travelTime = HEIGHT / SPEED + 0.5\n\nprompt.Triggered:Connect(function()\n    prompt.Enabled = false\n    engine.Position = topPosition\n    task.wait(travelTime + WAIT_TIME)\n    engine.Position = bottomPosition\n    task.wait(travelTime)\n    prompt.Enabled = true\nend)"
+    },
+    "explain": "Ліфт має два положення: нижнє і верхнє, вище на HEIGHT. AlignPosition — це двигун, який тягне платформу до потрібної точки зі швидкістю SPEED. AlignOrientation тримає її рівно. Час поїздки рахуємо як у фізиці: відстань поділити на швидкість. Поки ліфт їде, підказка E вимкнена.",
+    "game": {
+      "title": "Скарб на другому поверсі",
+      "text": "Сховай нагорі скарб із примітивів. Гравець має піднятися ліфтом, знайти скарб і встигнути повернутися на платформу, поки вона не поїхала вниз."
+    },
+    "check": "Платформа піднімається рівно, зупиняється врівень із другим поверхом і сама повертається вниз, а персонаж не провалюється."
   }
 ];
 /*LOCKED:BEGIN*/
