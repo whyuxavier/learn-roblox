@@ -174,7 +174,7 @@ pre.code{margin:0;background:var(--ink);color:#F5F5F5;padding:16px;overflow-x:au
   </div>
   <section>
     <h3>Опис</h3>
-    <p>План занять з Roblox Studio для учнів 12–14 років: 30 уроків і зимовий бонус. Кожен урок має мету, покрокову інструкцію, код із поясненням і ігровий елемент.</p>
+    <p>План занять з Roblox Studio для учнів 12–14 років: 30 уроків і додаткові уроки за темами. Кожен урок має мету, покрокову інструкцію, код із поясненням і ігровий елемент.</p>
   </section>
   <section>
     <h3>Правила</h3>
@@ -199,7 +199,7 @@ pre.code{margin:0;background:var(--ink);color:#F5F5F5;padding:16px;overflow-x:au
     <div class="hero">
       <div class="hero-text">
         <h1>Roblox Studio: від першого блоку до власної гри</h1>
-        <p>30 уроків і зимовий бонус для учнів 12–14 років. Кожне заняття починається з мети і закінчується міні-грою, яку учень може показати класу.</p>
+        <p>30 уроків і додаткові уроки за темами для учнів 12–14 років. Кожне заняття починається з мети і закінчується міні-грою, яку учень може показати класу.</p>
         <div class="actions">
           <a class="btn btn-main" href="#lesson-1">Почати з уроку 1</a>
           <a class="btn" href="#plan">Увесь план</a>
@@ -231,7 +231,8 @@ const MODULES = [
   { title: "Модуль 4 · Енергокристал і шлях", from: 14, to: 18 },
   { title: "Модуль 5 · Покращення: стрибки й інтерфейс", from: 19, to: 24 },
   { title: "Модуль 6 · Фінальний проєкт", from: 25, to: 30 },
-  { title: "Зимовий бонус", from: 31, to: 31 }
+  { title: "Тема · Персонажі й вороги", from: 31, to: 31 },
+  { title: "Тема · 3D-моделювання", from: 32, to: 32 }
 ];
 const TOTAL_LESSONS = Math.max(...MODULES.map(m => m.to));
 // Посилання на продаж повного доступу на Всеосвіті
@@ -454,6 +455,129 @@ const LESSONS = [
       "text": "Постав на полі стіни-схованки і фініш. Гравець має добігти до фінішу, поки сніговик його не торкнувся. Для складнішого рівня збільш SPEED."
     },
     "check": "Сніговик не розвалюється, повертається носом до гравця, лишає слід, а після дотику їде на своє місце."
+  },
+  {
+    "n": 32,
+    "title": "Будинок із дверима",
+    "goal": "Змоделювати будинок із примітивів, вирізати в стіні отвори і зробити двері, що відчиняються.",
+    "sees": "Будинок із вікнами й дахом. Біля дверей з'являється підказка E, і двері плавно відчиняються.",
+    "steps": [
+      "Створи проєкт із шаблоном Baseplate. Побудуй підлогу і чотири стіни за таблицею нижче, для кожної деталі увімкни Anchored.",
+      "Додай три деталі-вирізи з таблиці: вони мають стояти впоперек передньої стіни.",
+      "Виділи лише вирізи й натисни Model → Negate (Ctrl + Shift + N). Вони стануть рожевими й прозорими.",
+      "Виділи передню стіну разом із трьома вирізами й натисни Union (Ctrl + Shift + G). У стіні з'являться отвори.",
+      "Постав у вікна скло: Material — Glass, Transparency — 0.5.",
+      "Зроби дах із двох Wedge. Другому задай Orientation 0, 180, 0. Високі сторони мають зійтися посередині.",
+      "Постав двері й назви деталь Door. У вікні Explorer перетягни ручку всередину Door.",
+      "Обери Color і Material: Brick або WoodPlanks для стін, Slate для даху.",
+      "Всередині Door створи Script (+ → Script), зітри все в ньому і встав код нижче.",
+      "Натисни Play, підійди до дверей і натисни E.",
+      "Зміни OPEN_ANGLE на -90 і подивися, куди тепер відчиняються двері."
+    ],
+    "table": {
+      "head": [
+        "Деталь",
+        "Форма",
+        "Size",
+        "Position"
+      ],
+      "rows": [
+        [
+          "Підлога",
+          "Block",
+          "24, 1, 20",
+          "0, 0.5, -50"
+        ],
+        [
+          "Передня стіна",
+          "Block",
+          "24, 12, 1",
+          "0, 7, -40.5"
+        ],
+        [
+          "Задня стіна",
+          "Block",
+          "24, 12, 1",
+          "0, 7, -59.5"
+        ],
+        [
+          "Ліва стіна",
+          "Block",
+          "1, 12, 18",
+          "-11.5, 7, -50"
+        ],
+        [
+          "Права стіна",
+          "Block",
+          "1, 12, 18",
+          "11.5, 7, -50"
+        ],
+        [
+          "Виріз для дверей",
+          "Block",
+          "5, 8, 3",
+          "0, 5, -40.5"
+        ],
+        [
+          "Виріз для вікна 1",
+          "Block",
+          "4, 4, 3",
+          "-7, 7.5, -40.5"
+        ],
+        [
+          "Виріз для вікна 2",
+          "Block",
+          "4, 4, 3",
+          "7, 7.5, -40.5"
+        ],
+        [
+          "Скло 1",
+          "Block",
+          "4, 4, 0.3",
+          "-7, 7.5, -40.5"
+        ],
+        [
+          "Скло 2",
+          "Block",
+          "4, 4, 0.3",
+          "7, 7.5, -40.5"
+        ],
+        [
+          "Дах, задня половина",
+          "Wedge",
+          "26, 7, 11",
+          "0, 16.5, -55.5"
+        ],
+        [
+          "Дах, передня половина",
+          "Wedge",
+          "26, 7, 11",
+          "0, 16.5, -44.5"
+        ],
+        [
+          "Door (двері)",
+          "Block",
+          "4.8, 7.8, 0.4",
+          "0, 5, -40.5"
+        ],
+        [
+          "Ручка",
+          "Sphere",
+          "0.6, 0.6, 0.6",
+          "1.8, 5, -40.1"
+        ]
+      ]
+    },
+    "code": {
+      "where": "Door → Script (всередині дверей)",
+      "text": "-- ДВЕРІ, ЩО ВІДЧИНЯЮТЬСЯ КЛАВІШЕЮ E\n-- Куди: звичайний Script усередині парта Door\n\nlocal TweenService = game:GetService(\"TweenService\")\n\n-- НАЛАШТУВАННЯ: змінюй і дивись, що буде\nlocal OPEN_ANGLE = 90  -- на скільки градусів відчиняються двері\nlocal OPEN_TIME = 0.6  -- за скільки секунд\n\nlocal door = script.Parent\n\n-- 1. РУЧКА: приклеюємо до дверей усе, що лежить усередині Door\nfor _, part in door:GetChildren() do\n    if part:IsA(\"BasePart\") then\n        local weld = Instance.new(\"WeldConstraint\")\n        weld.Part0 = door\n        weld.Part1 = part\n        weld.Parent = door\n        part.Anchored = false\n        part.CanCollide = false\n    end\nend\n\n-- 2. ЗАВІСИ: точка на лівому краю дверей, навколо неї вони повертаються\nlocal half = door.Size.X / 2\nlocal hinge = door.CFrame * CFrame.new(-half, 0, 0)\n\nlocal angle = Instance.new(\"NumberValue\")\nangle.Changed:Connect(function(degrees)\n    door.CFrame = hinge * CFrame.Angles(0, math.rad(degrees), 0) * CFrame.new(half, 0, 0)\nend)\n\n-- 3. ПІДКАЗКА «E» біля дверей\nlocal prompt = Instance.new(\"ProximityPrompt\")\nprompt.ObjectText = \"Двері\"\nprompt.ActionText = \"Відчинити\"\nprompt.KeyboardKeyCode = Enum.KeyCode.E\nprompt.MaxActivationDistance = 10\nprompt.RequiresLineOfSight = false\nprompt.Parent = door\n\n-- 4. НАТИСНУЛИ E: плавно міняємо кут\nlocal isOpen = false\n\nprompt.Triggered:Connect(function()\n    isOpen = not isOpen\n    prompt.Enabled = false   -- поки двері рухаються, натиснути ще раз не можна\n    door.CanCollide = false  -- щоб двері не штовхали гравця\n\n    local goal = { Value = if isOpen then OPEN_ANGLE else 0 }\n    local tween = TweenService:Create(angle, TweenInfo.new(OPEN_TIME), goal)\n    tween:Play()\n    tween.Completed:Wait()\n\n    door.CanCollide = true\n    prompt.ActionText = if isOpen then \"Зачинити\" else \"Відчинити\"\n    prompt.Enabled = true\nend)"
+    },
+    "explain": "Negate перетворює деталь на «виріз», а Union об'єднує деталі й прибирає все, що перетнув виріз. У скрипті hinge — це завіси: точка на лівому краю дверей. Двері повертаються навколо неї, а не навколо свого центра. ProximityPrompt показує підказку E, коли гравець близько. Подія Triggered спрацьовує після натискання, а TweenService плавно змінює кут від 0 до OPEN_ANGLE.",
+    "game": {
+      "title": "Хто сховався в будинку?",
+      "text": "Обстав кімнату меблями з примітивів і сховай у ній один предмет. Однокласник має відчинити двері й знайти його за 30 секунд."
+    },
+    "check": "Крізь отвір дверей можна пройти, крізь вікна видно кімнату, а двері відчиняються й зачиняються клавішею E. Якщо в отворі щось заважає, вибери стіну і зміни CollisionFidelity на PreciseConvexDecomposition."
   }
 ];
 /*LOCKED:BEGIN*/
