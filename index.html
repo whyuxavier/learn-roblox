@@ -88,6 +88,14 @@ ol.steps li::before{content:counter(s);font-family:Unbounded,sans-serif;font-wei
 
 .codebox{margin-top:14px}
 pre.code{margin:0;background:var(--ink);color:#F5F5F5;padding:16px;overflow-x:auto;font:14px/1.55 ui-monospace,Consolas,"Courier New",monospace;border:3px solid var(--ink);white-space:pre}
+.codebox pre.code{max-height:75vh;overflow:auto}
+.codebox+p{margin-top:16px}
+.parts{overflow-x:auto;margin:14px 0 20px;border:3px solid var(--ink)}
+.parts table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}
+.parts th,.parts td{text-align:left;padding:8px 12px;border-top:2px solid var(--ink)}
+.parts th{background:var(--yellow);border-top:0}
+.parts td{font-variant-numeric:tabular-nums}
+@media (max-width:560px){.parts table{font-size:12px}.parts th,.parts td{padding:8px 5px}.parts td:first-child{white-space:normal}}
 .copy{margin-top:12px;font:700 14px "Golos Text",sans-serif;padding:8px 14px;border:3px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .copy:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
 
@@ -166,7 +174,7 @@ pre.code{margin:0;background:var(--ink);color:#F5F5F5;padding:16px;overflow-x:au
   </div>
   <section>
     <h3>Опис</h3>
-    <p>План занять з Roblox Studio для учнів 12–14 років: 30 уроків. Кожен урок має мету, покрокову інструкцію, код із поясненням і ігровий елемент.</p>
+    <p>План занять з Roblox Studio для учнів 12–14 років: 30 уроків і зимовий бонус. Кожен урок має мету, покрокову інструкцію, код із поясненням і ігровий елемент.</p>
   </section>
   <section>
     <h3>Правила</h3>
@@ -191,7 +199,7 @@ pre.code{margin:0;background:var(--ink);color:#F5F5F5;padding:16px;overflow-x:au
     <div class="hero">
       <div class="hero-text">
         <h1>Roblox Studio: від першого блоку до власної гри</h1>
-        <p>30 уроків для учнів 12–14 років. Кожне заняття починається з мети і закінчується міні-грою, яку учень може показати класу.</p>
+        <p>30 уроків і зимовий бонус для учнів 12–14 років. Кожне заняття починається з мети і закінчується міні-грою, яку учень може показати класу.</p>
         <div class="actions">
           <a class="btn btn-main" href="#lesson-1">Почати з уроку 1</a>
           <a class="btn" href="#plan">Увесь план</a>
@@ -222,7 +230,8 @@ const MODULES = [
   { title: "Модуль 3 · Рух, падіння і пружини", from: 10, to: 13 },
   { title: "Модуль 4 · Енергокристал і шлях", from: 14, to: 18 },
   { title: "Модуль 5 · Покращення: стрибки й інтерфейс", from: 19, to: 24 },
-  { title: "Модуль 6 · Фінальний проєкт", from: 25, to: 30 }
+  { title: "Модуль 6 · Фінальний проєкт", from: 25, to: 30 },
+  { title: "Зимовий бонус", from: 31, to: 31 }
 ];
 const TOTAL_LESSONS = Math.max(...MODULES.map(m => m.to));
 // Посилання на продаж повного доступу на Всеосвіті
@@ -349,6 +358,102 @@ const LESSONS = [
       "text": "Зроби 3 обертові платформи з різною швидкістю. Гравець має перейти з однієї на іншу, не впавши."
     },
     "check": "Платформа безперервно обертається, не зупиняючись."
+  },
+  {
+    "n": 31,
+    "title": "Сніговик-переслідувач",
+    "goal": "Зібрати модель із деталей і оживити її скриптом, щоб вона сама наздоганяла гравця.",
+    "sees": "Сніговик ковзає за гравцем і лишає білий слід, що тане.",
+    "steps": [
+      "Створи новий проєкт із шаблоном Baseplate.",
+      "Побудуй сніговика за таблицею нижче. Для кожної деталі задай Size і Position у Properties та увімкни Anchored.",
+      "Нижню кулю назви Bottom, а ніс — Nose. Без цих двох назв скрипт не запрацює.",
+      "Прикрась сніговика: ґудзики, шарф, мітла. Нові деталі скрипт приклеїть сам.",
+      "Виділи всі деталі, натисни Ctrl + G і назви модель Snowman.",
+      "Всередині Snowman створи Script (+ → Script), зітри все в ньому і встав код нижче.",
+      "Натисни Play і тікай. Сховайся за стіною: обходити перешкоди сніговик не вміє.",
+      "Зміни на початку скрипта SPEED, SEE_DISTANCE і TRAIL_TIME. Гравець бігає зі швидкістю 16: що буде, якщо SPEED = 17?"
+    ],
+    "table": {
+      "head": [
+        "Деталь",
+        "Форма",
+        "Size",
+        "Position"
+      ],
+      "rows": [
+        [
+          "Bottom (нижня куля)",
+          "Sphere",
+          "6, 6, 6",
+          "0, 3, -60"
+        ],
+        [
+          "Середня куля",
+          "Sphere",
+          "4.5, 4.5, 4.5",
+          "0, 7, -60"
+        ],
+        [
+          "Голова",
+          "Sphere",
+          "3, 3, 3",
+          "0, 10, -60"
+        ],
+        [
+          "Nose (ніс)",
+          "Block",
+          "0.4, 0.4, 1.6",
+          "0, 10, -57.9"
+        ],
+        [
+          "Ліве око",
+          "Sphere",
+          "0.4, 0.4, 0.4",
+          "-0.5, 10.4, -58.7"
+        ],
+        [
+          "Праве око",
+          "Sphere",
+          "0.4, 0.4, 0.4",
+          "0.5, 10.4, -58.7"
+        ],
+        [
+          "Ліва рука",
+          "Block",
+          "3, 0.3, 0.3",
+          "-3.3, 7.5, -60"
+        ],
+        [
+          "Права рука",
+          "Block",
+          "3, 0.3, 0.3",
+          "3.3, 7.5, -60"
+        ],
+        [
+          "Капелюх, низ",
+          "Block",
+          "3, 0.3, 3",
+          "0, 11.3, -60"
+        ],
+        [
+          "Капелюх, верх",
+          "Block",
+          "2, 1.6, 2",
+          "0, 12.2, -60"
+        ]
+      ]
+    },
+    "code": {
+      "where": "Snowman → Script (всередині моделі)",
+      "text": "-- СНІГОВИК, ЯКИЙ НАЗДОГАНЯЄ ГРАВЦЯ\n-- Куди: звичайний Script усередині моделі Snowman (Workspace > Snowman)\n-- Обов'язкові назви партів: Bottom (нижня куля) і Nose (ніс)\n\nlocal Players = game:GetService(\"Players\")\n\n-- НАЛАШТУВАННЯ: змінюй і дивись, що буде\nlocal SPEED = 12          -- швидкість сніговика (гравець бігає 16)\nlocal SEE_DISTANCE = 100  -- з якої відстані помічає гравця\nlocal TRAIL_TIME = 3      -- скільки секунд тане сніговий слід\n\nlocal snowman = script.Parent\nlocal bottom = snowman:FindFirstChild(\"Bottom\", true)\nlocal nose = snowman:FindFirstChild(\"Nose\", true)\nassert(bottom, \"Не знайдено парт Bottom: перейменуй нижню кулю\")\nassert(nose, \"Не знайдено парт Nose: перейменуй ніс\")\n\nlocal home = snowman:GetPivot() -- місце, куди сніговик повертається\n\n-- 1. СКЛЕЮЄМО всі парти з нижньою кулею\nlocal parts = {}\nfor _, part in snowman:GetDescendants() do\n    if part:IsA(\"BasePart\") then\n        table.insert(parts, part)\n        if part ~= bottom then\n            local weld = Instance.new(\"WeldConstraint\")\n            weld.Part0 = bottom\n            weld.Part1 = part\n            weld.Parent = bottom\n            part.CanCollide = false\n            part.Massless = true\n        end\n    end\nend\n\n-- 2. ДЕ ПЕРЕД? Там, куди дивиться ніс\nlocal front = (nose.Position - bottom.Position) * Vector3.new(1, 0, 1)\nif front.Magnitude < 0.1 then\n    front = Vector3.new(0, 0, 1)\nend\nlocal frontCFrame = CFrame.lookAt(bottom.Position, bottom.Position + front)\n\nlocal function addAttachment(offset)\n    local attachment = Instance.new(\"Attachment\")\n    attachment.Parent = bottom\n    attachment.WorldCFrame = frontCFrame * CFrame.new(offset)\n    return attachment\nend\n\nlocal center = addAttachment(Vector3.zero)\n\n-- 3. ДВИГУН: штовхає сніговика по землі\nlocal engine = Instance.new(\"LinearVelocity\")\nengine.Attachment0 = center\nengine.RelativeTo = Enum.ActuatorRelativeTo.World\nengine.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane\nengine.PrimaryTangentAxis = Vector3.new(1, 0, 0)\nengine.SecondaryTangentAxis = Vector3.new(0, 0, 1)\nengine.PlaneVelocity = Vector2.zero\nengine.Parent = bottom\n\n-- 4. КЕРМО: повертає обличчям до гравця і не дає впасти\nlocal wheel = Instance.new(\"AlignOrientation\")\nwheel.Mode = Enum.OrientationAlignmentMode.OneAttachment\nwheel.Attachment0 = center\nwheel.MaxTorque = math.huge\nwheel.Responsiveness = 20\nwheel.CFrame = frontCFrame.Rotation\nwheel.Parent = bottom\n\n-- 5. СНІГОВИЙ СЛІД: біла стрічка на землі\nlocal side = bottom.Size.X * 0.35\nlocal ground = -bottom.Size.Y / 2 + 0.15\nlocal trail = Instance.new(\"Trail\")\ntrail.Attachment0 = addAttachment(Vector3.new(-side, ground, 0))\ntrail.Attachment1 = addAttachment(Vector3.new(side, ground, 0))\ntrail.Color = ColorSequence.new(Color3.new(1, 1, 1))\ntrail.Transparency = NumberSequence.new(0, 1)\ntrail.Lifetime = TRAIL_TIME\ntrail.FaceCamera = false\ntrail.Parent = bottom\n\n-- 6. ВІДПУСКАЄМО: тепер сніговик рухається фізикою\nfor _, part in parts do\n    part.Anchored = false\nend\nbottom:SetNetworkOwner(nil)\nengine.MaxForce = bottom.AssemblyMass * 500\n\nlocal function stop()\n    engine.PlaneVelocity = Vector2.zero\nend\n\nlocal function goHome()\n    stop()\n    trail.Enabled = false\n    snowman:PivotTo(home)\n    bottom.AssemblyLinearVelocity = Vector3.zero\n    wheel.CFrame = frontCFrame.Rotation\n    task.wait(0.5)\n    trail.Enabled = true\nend\n\n-- 7. ШУКАЄМО найближчого живого гравця\nlocal function findTarget()\n    local target = nil\n    local best = SEE_DISTANCE\n    for _, player in Players:GetPlayers() do\n        local character = player.Character\n        local humanoid = character and character:FindFirstChildOfClass(\"Humanoid\")\n        local root = character and character:FindFirstChild(\"HumanoidRootPart\")\n        if humanoid and root and humanoid.Health > 0 then\n            local distance = (root.Position - bottom.Position).Magnitude\n            if distance < best then\n                best = distance\n                target = root\n            end\n        end\n    end\n    return target\nend\n\n-- 8. ТОРКНУВСЯ: гравець програв, сніговик іде на своє місце\nlocal busy = false\n\nlocal function onTouched(hit)\n    if busy then\n        return\n    end\n    local character = hit:FindFirstAncestorOfClass(\"Model\")\n    local player = character and Players:GetPlayerFromCharacter(character)\n    local humanoid = player and character:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid and humanoid.Health > 0 then\n        busy = true\n        humanoid.Health = 0\n        stop()\n        task.wait(2)\n        goHome()\n        busy = false\n    end\nend\n\nfor _, part in parts do\n    part.Touched:Connect(onTouched)\nend\n\n-- 9. ПОГОНЯ: 10 разів на секунду оновлюємо напрямок\nwhile task.wait(0.1) do\n    if busy then\n        continue\n    end\n    if bottom.Position.Y < home.Position.Y - 50 then\n        goHome() -- упав із карти\n    end\n    local target = findTarget()\n    if target then\n        local direction = (target.Position - bottom.Position) * Vector3.new(1, 0, 1)\n        if direction.Magnitude > 0.5 then\n            direction = direction.Unit\n            engine.PlaneVelocity = Vector2.new(direction.X, direction.Z) * SPEED\n            wheel.CFrame = CFrame.lookAt(Vector3.zero, direction)\n        end\n    else\n        stop()\n    end\nend"
+    },
+    "explain": "WeldConstraint склеює всі деталі з нижньою кулею. LinearVelocity — двигун: штовхає сніговика до гравця. AlignOrientation — кермо: повертає його носом уперед і не дає впасти. Trail малює слід. Функція findTarget шукає найближчого гравця, а цикл while 10 разів на секунду оновлює напрямок. Подія Touched спрацьовує від дотику: гравець програє, а сніговик повертається на своє місце.",
+    "game": {
+      "title": "Втеча від сніговика",
+      "text": "Постав на полі стіни-схованки і фініш. Гравець має добігти до фінішу, поки сніговик його не торкнувся. Для складнішого рівня збільш SPEED."
+    },
+    "check": "Сніговик не розвалюється, повертається носом до гравця, лишає слід, а після дотику їде на своє місце."
   }
 ];
 /*LOCKED:BEGIN*/
@@ -390,6 +495,13 @@ function codeBlock(where, text) {
     el("pre", { class: "code" }, el("code", { text })),
     btn
   );
+}
+
+function partsTable(t) {
+  return el("div", { class: "parts", tabindex: "0", role: "region", "aria-label": "Таблиця деталей" }, el("table", {},
+    el("thead", {}, el("tr", {}, t.head.map(h => el("th", { scope: "col", text: h })))),
+    el("tbody", {}, t.rows.map(r => el("tr", {}, r.map(c => el("td", { text: c })))))
+  ));
 }
 
 function buildPlan() {
@@ -435,6 +547,7 @@ function buildLessons() {
         lessonImg(l.n, "lesson-art"),
         card(el("h3", { text: "Мета" }), el("p", { text: l.goal })),
         card(el("h3", { text: "Крок за кроком" }), steps,
+          l.table ? partsTable(l.table) : null,
           l.code ? codeBlock(l.code.where, l.code.text) : null,
           l.explain ? el("p", { text: l.explain }) : null,
           l.code2 ? codeBlock(l.code2.where, l.code2.text) : null,
@@ -461,7 +574,7 @@ function route() {
   document.querySelectorAll(".lesson").forEach(s => { s.hidden = s.id !== hash || !isLesson; });
   if (isLesson) {
     const n = hash.split("-")[1];
-    document.title = "Урок " + n + ": " + LESSONS[n - 1].title + " · " + BASE_TITLE;
+    document.title = "Урок " + n + ": " + LESSONS.find(x => x.n === Number(n)).title + " · " + BASE_TITLE;
     window.scrollTo(0, 0);
   } else {
     document.title = BASE_TITLE;
